@@ -22,6 +22,38 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #reader sup{font:small system-ui;color:#936341;padding-right:.6em}
 footer{border-top:1px solid var(--line);font:14px/1.7 system-ui}
 a{color:inherit}.r127-bar .r127-title::after{content:" ▾"}
+
+:root{
+ --paper:#fff;--ink:#161514;--sub:#57534e;--dim:#96918a;--well:#f6f5f2;--over:#f3f2ee;--rule:#eceae5;--edge:#dbd8d1;
+ --ui:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:"Cascadia Mono",ui-monospace,monospace;
+ --card:0 0 0 1px rgb(22 21 20 / 5%),0 1px 3px rgb(22 21 20 / 6%),0 6px 16px rgb(22 21 20 / 5%);
+ --sm:10px;--md:14px;--lg:20px;--pill:999px
+}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Reader controls and page furniture. Illustration palettes live in the artwork. */
+:root{--line:var(--edge);--soft:var(--well);--pen:var(--ink)}
+body,#barw,#barw button,#barw input,#barw select,footer,.r127-book,.r127-bar button,.r127-bar .r127-title,.r127-jump button,.r127-jump select,.r127-jump input,.r127-near,.r127-chapter-heading,.r127-form-title,.r127-plate figcaption,.r127-edge{font-family:var(--ui)}
+.r127-book{--pine:var(--ink);--muted:var(--sub);--clay:var(--sub);color:var(--ink);background:var(--paper)}
+#barw,.r127-bar,.r127-seam,.r127-book::backdrop{background:var(--paper);border-color:var(--rule)}
+.r127-seam{box-shadow:0 1px 3px rgb(22 21 20 / 5%)}
+.r127-flow,.r127-jump,.r127-edited,.r128-map{background:var(--well);border-color:var(--rule)}
+.r127-chapter,.r127-kin-card{border-color:var(--rule)}
+.r127-chapter-heading,.r127-v,.r127-form-title,.r127-plate,.r127-plate figcaption strong,.r128-map-title,.r127-kin-card b{color:var(--ink)}
+.r127-chapter-heading{letter-spacing:-.035em}
+#reader sup,.r127-v sup,.r127-current small,.r127-pending,.r127-plate figcaption,.r127-study,.r127-form-label,.r128-link small,.r127-kin-card small,.r127-pairs small{color:var(--sub)}
+.r127-frame,.r128-map,.r127-edited{border-radius:var(--md)}
+.r127-bar button,.r127-jump button,.r127-near,.r127-edited button,.r127-edge,.r127-jump select,.r127-jump input,.r128-link,#barw button{background:white;border-color:var(--edge);color:var(--ink);border-radius:var(--sm)}
+.r127-bar button,.r127-jump button,.r127-near,.r127-edge,#barw button{border-radius:var(--pill);font-weight:600}
+.r127-bar .r127-title{color:var(--ink);font-weight:650}
+#barw [data-r127-open],.r126-pause,.r127-pause,.r127-bar .r127-back{color:white;background:var(--ink);border:1px solid var(--ink);border-radius:var(--pill)}
+.r127-bar button:hover,.r127-near:hover,.r128-link:is(:focus-visible,:hover),.r127-edge:hover{color:var(--ink);background:var(--over)}
+button:focus-visible,input:focus-visible,select:focus-visible,.r127-v:focus,.r128-link:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.r128-map{--line-ink:var(--dim)}
+.r128-map-title,.r128-link{font-family:var(--ui)}
+.r128-band i{background:var(--sub)}
+.r127-v{line-height:1.72}
+@media(max-width:500px){.r127-bar button{min-height:34px}}
 </style>
 </head>
 <body>
