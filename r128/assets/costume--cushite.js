@@ -1,7 +1,7 @@
 // OneBible • costume/cushite
 
 (function () {
-  var A=BS.assets,id="costume/cushite",d={"label":"古实／努比亚礼装候选 · 宽腰带与折前幅","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","cut":"tunic","legs":"bare","sleeves":"short","garment":"#d0b89e","cape":"#a89373","accent":"#826a58","belt":"#927043","trim":"#a68b62"},"variants":{}};
+  var A=BS.assets,id="costume/cushite",d={"label":"","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","cut":"tunic","legs":"bare","sleeves":"short","garment":"#d0b89e","cape":"#a89373","accent":"#826a58","belt":"#927043","trim":"#a68b62"},"variants":{}};
   d.draw=function(g,x,y,o){o=o||{};return BS.figure(g,x,y,Object.assign({},o,{asset:o.wardrobeAssembly||id,costume:Object.assign({},A.costume(o.wardrobeAssembly||id),o.overrideCostume||{})}));};
   A.define(id,d);
 })();

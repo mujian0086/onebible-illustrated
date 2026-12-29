@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>OneBible · 和合本绘本</title>
+<title>OneBible · Illustrated</title>
 <link rel="stylesheet" href="r126/reader-merge.css">
 <link rel="stylesheet" href="r127/scroll.css">
 <link rel="stylesheet" href="r128/paper.css">
@@ -17,7 +17,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 #barw button,#barw select,#barw input{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.4rem;min-height:38px}
 #barw input{width:4.2rem}#barw [data-r127-open]{color:white;background:#43513d;padding:0 1rem}
 #reader,footer{max-width:43rem;margin:auto;padding:1.3rem}
-#reader{font:19px/1.9 Georgia,"Songti SC",serif}#reader h1{font-size:1.35em}
+#reader{font:19px/1.9 Georgia,Cambria,serif}#reader h1{font-size:1.35em}
 #reader p{margin:.5rem 0;scroll-margin-top:8rem}
 #reader sup{font:small system-ui;color:#936341;padding-right:.6em}
 footer{border-top:1px solid var(--line);font:14px/1.7 system-ui}
@@ -27,14 +27,14 @@ a{color:inherit}.r127-bar .r127-title::after{content:" ▾"}
 <body>
 <div id="app">
 <form id="barw">
-<select aria-label="选择书卷" id="book"></select>
-<input type="number" required min="1" value="1" aria-label="选择章" id="chapter">
-<button type="submit">读经</button>
+<select aria-label="Book" id="book"></select>
+<input type="number" required min="1" value="1" aria-label="Chapter" id="chapter">
+<button type="submit">Read</button>
 </form>
-<main id="reader"><h1>OneBible · 和合本绘本</h1><p>正在打开绘本。若未显示，请完整解压文件夹，再用浏览器打开 index.html。</p></main>
-<footer>OneBible · R128　简体和合本　<a href="README.md">使用说明</a> · <a href="RIGHTS.md">来源与许可</a> · <a href="https://github.com/mujian0086/onebible-illustrated">源代码</a></footer>
+<main id="reader"><h1>OneBible · Illustrated</h1><p>Opening the illustrated reader. If it does not appear, extract the whole folder and open index.html in a browser.</p></main>
+<footer>OneBible · R128　World English Bible Updated　<a href="README.md">Reader guide</a> · <a href="RIGHTS.md">Credits and license</a> · <a href="https://github.com/mujian0086/onebible-illustrated">Source</a></footer>
 </div>
-<script src="cuv.js"></script>
+<script src="web.js"></script>
 <script src="r126/assets.js"></script>
 <script src="r127/timeline.js"></script>
 <script src="r128/chapters.js"></script>

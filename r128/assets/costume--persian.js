@@ -1,7 +1,7 @@
 // OneBible • costume/persian
 
 (function () {
-  var A=BS.assets,id="costume/persian",d={"label":"阿契美尼德礼袍 · 交腰宽垂纹","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#a1a5a0","cape":"#687884","accent":"#a59672","belt":"#776d52","trim":"#879385"},"variants":{}};
+  var A=BS.assets,id="costume/persian",d={"label":"","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#a1a5a0","cape":"#687884","accent":"#a59672","belt":"#776d52","trim":"#879385"},"variants":{}};
   d.draw=function(g,x,y,o){o=o||{};return BS.figure(g,x,y,Object.assign({},o,{asset:o.wardrobeAssembly||id,costume:Object.assign({},A.costume(o.wardrobeAssembly||id),o.overrideCostume||{})}));};
   A.define(id,d);
 })();

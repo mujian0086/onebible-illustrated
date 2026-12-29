@@ -1,6 +1,6 @@
 // OneBible • person/magi
 /* Paper stage group composition. No inferred identity or narrative pose. */
-(function(){var cfg={"title":"东方来的博士","refs":["https://bible.usccb.org/bible/matthew/2"],"textBoundary":"原文有几种礼物不等于确定人数、姓名或原籍；默认三位是可切换的美术构图，不作王冠或人种符号。","anchors":[[-2.4,0.06],[-1.16,0.2],[0.12,0.07],[1.45,0.25],[2.76,0.07]],"bases":["person/merchant","person/scribe","person/elder","person/man","person/man-greek"],"heights":[1.7,1.73,1.67,1.77,1.74],"look":[1,1,1,-1,1],"defaultCount":3,"allowed":[2,3,4,5]};BS.assets.define('person/magi',{draw:function(g,x,y,o){
+(function(){var cfg={"title":"magi","refs":["https://bible.usccb.org/bible/matthew/2"],"textBoundary":"","anchors":[[-2.4,0.06],[-1.16,0.2],[0.12,0.07],[1.45,0.25],[2.76,0.07]],"bases":["person/merchant","person/scribe","person/elder","person/man","person/man-greek"],"heights":[1.7,1.73,1.67,1.77,1.74],"look":[1,1,1,-1,1],"defaultCount":3,"allowed":[2,3,4,5]};BS.assets.define('person/magi',{draw:function(g,x,y,o){
  var p=o.opts||{},a=Number(o.alpha==null?1:o.alpha);
  if(!Number.isFinite(a)||a<=0)return;
  a=Math.min(1,a);

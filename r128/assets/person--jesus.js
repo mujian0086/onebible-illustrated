@@ -1,5 +1,5 @@
 // OneBible • person/jesus
-/* 太 9:20、约 19:23，长衣与繸子，不画五官。具体颜色与未记载的外形为造型推断。 */
+
 BS.assets.define("person/jesus", {
   "costume": {
     "skin": "#c98c61",

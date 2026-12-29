@@ -1,7 +1,7 @@
 // OneBible • costume/egyptian
 
 (function () {
-  var A=BS.assets,id="costume/egyptian",d={"label":"埃及轻褶 · 浅亚麻与折腰","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","cut":"tunic","sleeves":"short","legs":"bare","garment":"#d6c7ac","cape":"#ebdfbe","accent":"#b09567","trim":"#b9ad88","belt":"#a28966"},"variants":{}};
+  var A=BS.assets,id="costume/egyptian",d={"label":"","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","cut":"tunic","sleeves":"short","legs":"bare","garment":"#d6c7ac","cape":"#ebdfbe","accent":"#b09567","trim":"#b9ad88","belt":"#a28966"},"variants":{}};
   d.draw=function(g,x,y,o){o=o||{};return BS.figure(g,x,y,Object.assign({},o,{asset:o.wardrobeAssembly||id,costume:Object.assign({},A.costume(o.wardrobeAssembly||id),o.overrideCostume||{})}));};
   A.define(id,d);
 })();

@@ -4,7 +4,7 @@
 const app=window.OneBible,T=window.OneBibleR127Timeline,art=window.OneBibleR127Art, forms=window.OneBibleR127Forms;
 if(!app||!T||!art||!forms)return;
 const $=(s,r=document)=>r.querySelector(s), Q=(s,r=document)=>[...r.querySelectorAll(s)];
-const M=matchMedia('(prefers-reduced-motion: reduce)');const MAX=5, CHUNK=1, dKey='onebible:r128:bookmark-v1', sKey='onebible:r128:open-v1';
+const M=matchMedia('(prefers-reduced-motion: reduce)');const MAX=5, CHUNK=1, dKey='onebible:web128:bookmark-v1', sKey='onebible:web128:open-v1';
 const E=(tag,c,t)=>{const n=document.createElement(tag);if(c)n.className=c;if(t!=null)n.textContent=t;return n;};
 const B=(t,fn,c)=>{const x=E('button',c,t);x.type='button';x.onclick=fn;return x;};
 const key=p=>p.book+'.'+p.ch;
@@ -15,9 +15,9 @@ const reduce=M.matches;
 let state=null, dlg=null,flow=null,list=null, hTop=null,hTail=null, label=null,pREF=null,hide=null,jumpPanel=null,
  endObs=null,visualObs=null,resizeObs=null,token=0,writeAt=0,loadSerial=0;
 let paintTotal=0,peakBuffers=0,drawCalls=new Map(),lastNative=null,restore= get(sessionStorage,sKey);
-const mainIsCuv=()=>app.getState().main==='cuv';
+const mainIsWeb=()=>app.getState().main==='web';
 let nativeResume=get(localStorage,dKey), intentionalVerse=null;
-window.addEventListener('onebible:r128:native-choice',({detail})=>{
+window.addEventListener('onebible:web128:native-choice',({detail})=>{
  nativeResume=null;
  intentionalVerse={book:detail.book,ch:+detail.ch,v:detail.verse||'1'};
 });
@@ -36,7 +36,7 @@ function step(p,d){
 }
 function cRef(p){return T.books[p.book][1]+' '+p.ch+(p.v?':'+p.v:'');}
 function row(v,key){
- const p=E('p','r127-v');p.dataset.v=String(v.v);p.id='r127-'+key.replace('.','-')+'-v'+v.v;
+ const p=E('p','r127-v');p.dataset.v=String(v.v);if(!v.text)p.dataset.empty="true";p.id='r127-'+key.replace('.','-')+'-v'+v.v;
  const n=E('sup',null,v.v);p.append(n,document.createTextNode(v.text));return p;
 }
 function rawRows(c){return c.verses.filter(x=>String(x.v)!=='0'&&typeof x.text==='string');}
@@ -53,7 +53,7 @@ function setBookmark(force=false,exact=null){
  if(!state||state.loading||state.adjust)return;
  const p=exact||rollPosition();if(!p)return;
  label.textContent=cRef(p).replace(/:\d+.*$/,'');
- pREF.textContent=p.v?'第 '+p.v+' 节':'';
+ pREF.textContent=p.v?'v. '+p.v+'':'';
  state.current=p;
  const now=Date.now();
  if(force||now-writeAt>270){
@@ -67,7 +67,7 @@ function jumpWithin(zone,v,focus=false){
  x.scrollIntoView({block:'start',behavior:'instant'});if(focus){x.tabIndex=-1;x.focus({preventScroll:true});}
 }
 function noteBlock(o,n){
- const det=E('details','r127-study');const sm=E('summary',null,'画面与经文');det.append(sm,E('p',null,o.text||'画面是阅读辅助，不是历史复原。'));
+ const det=E('details','r127-study');const sm=E('summary',null,'About this scene');det.append(sm,E('p',null,o.text||'The scene is an interpretation for reading, not a historical reconstruction.'));
  n.append(det);return det;
 }
 function styleCount(){return dlg?Q('canvas[data-painted="1"]',dlg).length:0;}
@@ -97,13 +97,13 @@ function stage(parent,piece,k,artObj,isPoem,ordinal){
  const fig=E('figure','r127-plate'), frame=E('div','r127-frame');
  frame.dataset.kind=isPoem?'poem':'scene';frame.dataset.visible='false';
  const v=isPoem?piece.a:piece.v||piece.a;
- const caption=E('figcaption');caption.append(E('span',null,'第 '+piece.a+(piece.a===piece.b?'':'–'+piece.b)+' 节'),E('strong',null,piece.title));
+ const caption=E('figcaption');caption.append(E('span',null,'v. '+piece.a+(piece.a===piece.b?'':'–'+piece.b)+''),E('strong',null,piece.title));
  if(isPoem&&ordinal===0){
   frame.innerHTML=window.OneBibleR126Assets.psalm;
   frame.classList.add('r127-motionplate','r126-scene');
   frame.dataset.motion='pause';
   const p=B('Ⅱ',()=>{state.still=!state.still;syncMotion();},'r126-pause r127-pause');
-  p.setAttribute('aria-label','暂停画面');frame.append(p);fig.append(frame);
+  p.setAttribute('aria-label','Pause');frame.append(p);fig.append(frame);
   frame.state127={el:frame,kind:'living'};
  }else{
   const cv=E('canvas');
@@ -112,7 +112,7 @@ function stage(parent,piece,k,artObj,isPoem,ordinal){
   frame.append(cv);fig.append(frame);
   const o=frame.state127={el:frame,cv,ref:k,a:artObj,v,kind:isPoem?'poem':'scene',close:false,sig:''};
   if(!isPoem){
-   const z=B('近看',()=>{o.close=!o.close;z.textContent=o.close?'全景':'近看';z.setAttribute('aria-pressed',String(o.close));draw(o);},'r127-near');
+   const z=B('Detail',()=>{o.close=!o.close;z.textContent=o.close?'Wide':'Detail';z.setAttribute('aria-pressed',String(o.close));draw(o);},'r127-near');
    z.setAttribute('aria-pressed','false');caption.append(z);
   }
   if(piece.cast&&ordinal===0&&/^(unformed|ocean|nightsea|lights|storm|rain|night|~.*|shore|dawn|evening|meadow|field|valley|spring|banks|roads|dusk|sunset|place\/(goshen|sea-of-galilee|egypt-nile|ararat|eden|jordan))$/.test(piece.bg)){
@@ -123,7 +123,7 @@ function stage(parent,piece,k,artObj,isPoem,ordinal){
    const scene=E('div','r128-air');scene.setAttribute('aria-hidden','true');
    for(let t=0;t<8;t++){const stroke=E('i');stroke.style.setProperty('--j',t);scene.append(stroke);}
    const pause=B('Ⅱ',()=>{state.still=!state.still;syncMotion();},'r127-pause r128-air-pause');
-   pause.setAttribute('aria-label','暂停画面');frame.append(scene,pause);
+   pause.setAttribute('aria-label','Pause');frame.append(scene,pause);
   }
   resizeObs?.observe(cv);
  }
@@ -136,7 +136,7 @@ function syncMotion(){
   const a=e.getBoundingClientRect(),rect=flow.getBoundingClientRect();
   const play=!M.matches&&!document.hidden&&!state?.still&&!state?.hidden&&e.dataset.visible==='true'&&a.bottom>rect.top&&a.top<rect.bottom;
   e.dataset.motion=play?'play':'pause';
-  const b=$('.r127-pause',e);b.textContent=play?'Ⅱ':'▷';b.disabled=M.matches;b.setAttribute('aria-label',M.matches?'系统已减少动态':play?'暂停画面':'播放画面');
+  const b=$('.r127-pause',e);b.textContent=play?'Ⅱ':'▷';b.disabled=M.matches;b.setAttribute('aria-label',M.matches?'Reduced motion':play?'Pause':'Play');
  }
 }
 let sweepFrame=0;
@@ -163,7 +163,7 @@ function scheduleSweep(){
 }
 function chEnd(ch){return Math.max(0,...rawRows(ch).map(x=>vNumber(String(x.v).split(/[–-]/).at(-1))));}
 const scenePick={'GEN.28':[3,8,11,13,19], 'GEN.29':[1,7,10,17,23,32], 'GEN.39':[1,3,6,12,17,22], 'GEN.40':[3,6,11,17,21], 'GEN.41':[2,10,14,18,30,34,42,48,56]};
-const beatSplit={'GEN.41':[[1,4,'梦中，牛从河里上来'],[5,8,'梦中，麦穗先饱满后枯槁'],[17,21,'法老复述河边的两群牛'],[22,24,'法老复述两组麦穗']]};
+const beatSplit={'GEN.41':[[1,4,'The cows come up from the river'],[5,8,'Full heads of grain and withered ones'],[17,21,'Pharaoh recalls the two herds'],[22,24,'Pharaoh recalls the heads of grain']]};
 function artifacts(c,descriptor,ao){
  if(descriptor?.board)return ao.beats;
  if(descriptor?.kind==='itinerary'||descriptor?.kind==='genealogy')return forms.map[key(c)];
@@ -182,7 +182,7 @@ function showRows(c,descriptor,ao,zone){
  const k=key(c), rows=rawRows(c);
  const visual=artifacts(c,descriptor,ao);
  if(!visual.length){
-  const label=E('p','r127-pending','这章还没有画好，先读经文。');zone.append(label);
+  const label=E('p','r127-pending','Illustration unavailable. Read the text below.');zone.append(label);
   const box=E('article','r127-text');for(const v of rows)box.append(row(v,k));zone.append(box);return;
  }
  if(!descriptor.board&&descriptor.kind==='itinerary'&&!forms.checkItinerary(rows))throw Error('Itinerary does not match native '+k);
@@ -204,8 +204,8 @@ function showRows(c,descriptor,ao,zone){
 }
 async function section(p){
  const k=key(p), desc=T.scenes[k]||T.formats[k];
- const c=await app.getChapter(p.book,p.ch,'cuv');
- if(c?.tid!=='cuv'||!rawRows(c).length)throw Error('Missing native verse rows '+k);
+ const c=await app.getChapter(p.book,p.ch,'web');
+ if(c?.tid!=='web'||!rawRows(c).length)throw Error('Missing native verse rows '+k);
  const n=E('section','r127-chapter');n.dataset.ref=k;n.dataset.kind='text';
  n.append(E('h2','r127-chapter-heading',c.bookName+' '+p.ch));
  let ao=null;
@@ -241,7 +241,7 @@ async function extend(d){
   if(s.chapters.length>MAX)remove(d>0?s.chapters.shift():s.chapters.pop());
   if(pinned?.isConnected&&Number.isFinite(pinY)){flow.scrollTop+=pinned.getBoundingClientRect().top-pinY;}
   s.extended=(s.extended||0)+1;scheduleSweep();
- }catch(e){if(s===state)pREF.textContent='下一段暂未加载，可再向下滑。';console.warn('[R127:extend]',e);}
+ }catch(e){if(s===state)pREF.textContent='Scroll to try again.';console.warn('[R127:extend]',e);}
  finally{if(s===state){s.edgeBusy=false;renderEdges();}}
 }
 function renderEdges(){
@@ -249,8 +249,8 @@ function renderEdges(){
  const first=state.chapters[0].p,last=state.chapters.at(-1).p;
  const back=step(first,-1), next=step(last,1);
  hTop.hidden=!back;hTail.hidden=!next;
- hTop.textContent=back?'上一章 · '+cRef(back):'';
- hTail.textContent=next?'再往下 · '+cRef(next):'全本末尾';
+ hTop.textContent=back?'Previous · '+cRef(back):'';
+ hTail.textContent=next?'Next · '+cRef(next):'End of the book';
  hTop.onclick=()=>extend(-1);hTail.onclick=()=>extend(1);
 }
 let tick=0,saveIdle=0;
@@ -273,7 +273,7 @@ function dismiss(){
  if(p)put(localStorage,dKey,p);
  const keep=lastNative&&p&&p.book===lastNative.book&&p.ch===lastNative.ch&&String(p.v)===String(lastNative.v);
  tear();
- if(!keep&&p&&mainIsCuv())app.navigate(p.book,p.ch,p.v);
+ if(!keep&&p&&mainIsWeb())app.navigate(p.book,p.ch,p.v);
  else $('#barw [data-r127-open]')?.focus({preventScroll:true});
  if(p){nativeResume=p;intentionalVerse=null;}
 }
@@ -284,17 +284,17 @@ function tear(){
  dlg=flow=list=hTop=hTail=label=pREF=hide=jumpPanel=null;state=null;
 }
 function dialog(){
- dlg=E('dialog','r127-book');dlg.setAttribute('aria-label','和合本画卷');
+ dlg=E('dialog','r127-book');dlg.setAttribute('aria-label','Illustrated Bible');
  const bar=E('header','r127-bar');
- const back=B('返回读经',dismiss,'r127-back'), h=E('div','r127-current');
- label=B('',()=>{jumpPanel.hidden=!jumpPanel.hidden;},'r127-title');label.title='选书卷与章节';
+ const back=B('Text',dismiss,'r127-back'), h=E('div','r127-current');
+ label=B('',()=>{jumpPanel.hidden=!jumpPanel.hidden;},'r127-title');label.title='Select book and chapter';
  pREF=E('small');h.append(label,pREF);
- hide=B('收图',()=>{
+ hide=B('Hide art',()=>{
   const at=rollPosition();
   const old=at&&document.getElementById('r127-'+key(at).replace('.','-')+'-v'+at.v);
   const before=old?.getBoundingClientRect().top,offset=flow.getBoundingClientRect().top;
   state.hidden=!state.hidden;
-  dlg.classList.toggle('r127-no-art',state.hidden);hide.textContent=state.hidden?'看图':'收图';
+  dlg.classList.toggle('r127-no-art',state.hidden);hide.textContent=state.hidden?'Show art':'Hide art';
   if(state.hidden)for(const e of Q('.r127-frame',dlg))release(e.state127);
   if(old&&before!=null)flow.scrollTop+=old.getBoundingClientRect().top-Math.min(before,offset+145);
   setBookmark(true);scheduleSweep();
@@ -302,15 +302,15 @@ function dialog(){
  bar.append(back,h,hide);
  jumpPanel=E('form','r127-jump');jumpPanel.hidden=true;
  const books=E('select'),chap=E('input');
- books.setAttribute('aria-label','书卷');chap.type='number';chap.min=1;chap.setAttribute('aria-label','章');
+ books.setAttribute('aria-label','Book');chap.type='number';chap.min=1;chap.setAttribute('aria-label','Chapter');
  for(const x of T.order){const o=E('option',null,T.books[x][1]);o.value=x;books.append(o);}
  const chUi=()=>{chap.max=T.books[books.value][0];if(+chap.value>+chap.max)chap.value=chap.max;};
  books.onchange=chUi;
  label.addEventListener('click',()=>{if(!jumpPanel.hidden&&state.current){books.value=state.current.book;chap.value=state.current.ch;chUi();}});
- const go=E('button',null,'打开');
+ const go=E('button',null,'Open');
  jumpPanel.onsubmit=e=>{e.preventDefault();const p={book:books.value,ch:+chap.value,v:'1'};if(valid(p)){jumpPanel.hidden=true;load(p);}};
  jumpPanel.append(books,chap,go);
- const resume=B('上次读到这里',()=>{const p=get(localStorage,dKey);if(valid(p)){jumpPanel.hidden=true;load(p);}},'r127-resume');
+ const resume=B('Resume',()=>{const p=get(localStorage,dKey);if(valid(p)){jumpPanel.hidden=true;load(p);}},'r127-resume');
  jumpPanel.append(resume);
  flow=E('div','r127-flow');flow.tabIndex=0;
  hTop=B('',()=>extend(-1),'r127-edge');list=E('main','r127-seam');hTail=B('',()=>extend(1),'r127-edge');
@@ -336,14 +336,14 @@ function dialog(){
  endObs.observe(hTail);
 }
 async function load(p){
- if(!valid(p)||!mainIsCuv())return;
+ if(!valid(p)||!mainIsWeb())return;
  const cur=++token;
  if(!dlg)dialog();
  if(state)for(const old of state.chapters)remove(old);
  state={chapters:[],current:p,scrolled:false,hidden:false,loading:true,still:false,adjust:true,extended:0};
- dlg.classList.remove('r127-no-art');hide.textContent='收图';
+ dlg.classList.remove('r127-no-art');hide.textContent='Hide art';
  hTop.hidden=hTail.hidden=true;list.replaceChildren();flow.scrollTop=0;
- label.textContent=cRef({...p,v:''});pREF.textContent='载入经文…';
+ label.textContent=cRef({...p,v:''});pREF.textContent='Loading…';
  try{
   const n=await section(p);if(cur!==token)return;
   state.chapters=[n];list.append(n.node);
@@ -352,18 +352,18 @@ async function load(p){
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   if(cur!==token)return;
   state.adjust=false;setBookmark(true,p);scheduleSweep();flow.focus({preventScroll:true});
- }catch(e){if(cur===token){state.loading=false;state.adjust=false;pREF.textContent='这一章暂未载入';}console.warn('[R127:load]',e);}
+ }catch(e){if(cur===token){state.loading=false;state.adjust=false;pREF.textContent='Chapter unavailable';}console.warn('[R127:load]',e);}
 }
 function open(p){
- if(!valid(p)||!mainIsCuv())return;
+ if(!valid(p)||!mainIsWeb())return;
  lastNative={...app.getState().pos,v:p.v||'1'};
  put(sessionStorage,sKey,p);load(p);
 }
 function anchored(body){
  const frame=body.querySelector('#barw');if(!frame||frame.querySelector('[data-r127-open]'))return;
  const p=app.getState().pos;
- if(!valid(p)||!mainIsCuv())return;
- const quick=B('画卷',()=>{
+ if(!valid(p)||!mainIsWeb())return;
+ const quick=B('Illustrate',()=>{
   const pos=app.getState().pos;
   const y=Math.min(155,innerHeight*.23);
   const s=Q('#reader .scripture [data-n]').find(x=>x.getBoundingClientRect().bottom>y);
@@ -371,13 +371,13 @@ function anchored(body){
   nativeResume=intentionalVerse=null;
   open({...pos,v:choice?.v||s?.dataset.n||'1'});
  },'r127-native');
- quick.dataset.r127Open='1';quick.title='打开和合本画卷';
+ quick.dataset.r127Open='1';quick.title='Show illustrations';
  const near=$('#moreBtn',frame);near?near.before(quick):frame.append(quick);
 }
 function restoreIfReady(){
  if(!restore||!$('#barw')||!$('#reader .scripture [data-n]')||app.getState().view!=='read')return;
  const next=restore;restore=null;
- if(valid(next)&&mainIsCuv())requestAnimationFrame(()=>{if(!state)open(next);});
+ if(valid(next)&&mainIsWeb())requestAnimationFrame(()=>{if(!state)open(next);});
  else put(sessionStorage,sKey,null);
 }
 app.on('chapter:render',()=>{anchored(document);restoreIfReady();});

@@ -1,7 +1,7 @@
 // OneBible • costume/assyrian
 
 (function () {
-  var A=BS.assets,id="costume/assyrian",d={"label":"新亚述礼装 · 织边、穗带与重披","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#aaa08c","cape":"#80686c","accent":"#b8986b","trim":"#8b6d67","belt":"#977253"},"variants":{}};
+  var A=BS.assets,id="costume/assyrian",d={"label":"","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#aaa08c","cape":"#80686c","accent":"#b8986b","trim":"#8b6d67","belt":"#977253"},"variants":{}};
   d.draw=function(g,x,y,o){o=o||{};return BS.figure(g,x,y,Object.assign({},o,{asset:o.wardrobeAssembly||id,costume:Object.assign({},A.costume(o.wardrobeAssembly||id),o.overrideCostume||{})}));};
   A.define(id,d);
 })();

@@ -1,6 +1,6 @@
 // OneBible • animal/dog
 /* R6; shared walking legs with species-specific cutout silhouettes. */
-(function(){ var K=BS.assetKit; BS.assets.define('animal/dog',{terms:{zh:['狗']},draw:function(g,x,y,o){
+(function(){ var K=BS.assetKit; BS.assets.define('animal/dog',{terms:{zh:['']},draw:function(g,x,y,o){
  var p=o.opts||{},h=p.h||.48,f=o.facing<0?-1:1,hy=p.graze?.48:.76,hx=p.graze?.6:.62,body=p.color||'#9a724d', dark='#654936';
  g.push().translate(x,y).scale(f*h,h);
  g.poly([[-.45,.63],[-.66,.69],[-.82,.80],[-.84,.97],[-.71,.99],[-.685,.93],[-.754,.942],[-.767,.839],[-.621,.757],[-.47,.705]],{fill:body,flat:true});

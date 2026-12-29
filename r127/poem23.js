@@ -3,12 +3,12 @@
 const U=BS.util,A=BS.assets;
 const p=(g,a,c,h=1)=>g.poly(a,{fill:c,alpha:h,flat:true}),q=(g,a,c,h=1)=>g.curve(a,{fill:c,alpha:h,flat:true},true),l=(g,a,c,h=.04,t=1)=>g.polyline(a,{stroke:c,lw:h,alpha:t,flat:true});
 const tiles=[
- ['牧养与不缺','牧人与羊群是诗里的比喻；画只用空杖和羊群，让原文说话。'],
- ['草地与安歇的水','绿坡与水面不是某个确定地点；慢看岸边与细纹，也可以直接读诗。'],
- ['路和引导','一条确实通往远处的折纸路。它不是地图路线，用来读这节的比喻。'],
- ['幽谷并不等于被弃','两侧压低的暗层、窄路与远处微亮；杖和竿落在画面，没把比喻变为历史事件。'],
- ['从牧者转到主人','不画敌人的相貌或伤害，只让杯、油罐与席面说明这节换了意象。'],
- ['恩惠与同在','开着的门只作含义的提示，不说是某座有尺寸或地址的殿。']
+ ['The shepherd',''],
+ ['Green pastures and still waters',''],
+ ['The right path',''],
+ ['The valley',''],
+ ['A table and a cup',''],
+ ['Goodness and mercy','']
 ];
 const greens=[['#d7d3b0','#b8ba91','#94a17b','#778c68','#c2b18a'],['#d8d6ab','#b6bf97','#9aa986','#829978','#c0aa7c'],['#d9d0ae','#b7b98f','#919777','#8a986f','#c8a981'],['#8a968d','#a6a58d','#737e70','#5e6a5e','#a18c71'],['#e3cda0','#c6b080','#a79e75','#8f8662','#c29d74'],['#e0d0a3','#c4b68c','#a5a889','#889b78','#d0b587']];
 const oval=(g,x,y,rx,ry,c,t=1)=>p(g,Array.from({length:28},(_,i)=>[x+rx*Math.cos(i*Math.PI/14),y+ry*Math.sin(i*Math.PI/14)]),c,t);

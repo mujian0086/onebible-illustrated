@@ -1,6 +1,6 @@
 // OneBible • animal/horse
 /* R6; shared walking legs with species-specific cutout silhouettes. */
-(function(){ var K=BS.assetKit; BS.assets.define('animal/horse',{terms:{zh:['马']},draw:function(g,x,y,o){
+(function(){ var K=BS.assetKit; BS.assets.define('animal/horse',{terms:{zh:['']},draw:function(g,x,y,o){
  var p=o.opts||{},h=p.h||1.40,f=o.facing<0?-1:1,hy=p.graze?.55:1.26,hx=p.graze?.60:.62,body=p.color||'#8e6049', dark='#4e3c32',tw=o.moving?Math.sin(o.ph||0)*.08:0;
  g.push().translate(x,y).scale(f*h,h);
  g.poly([[-.41,.92],[-.54,.99],[-.67,.88],[-.62,.72],[-.72+tw,.46],[-.83+tw,.34],[-.78+tw,.53],[-.77+tw,.72],[-.72,.93],[-.58,1.02]],{fill:dark,flat:true});

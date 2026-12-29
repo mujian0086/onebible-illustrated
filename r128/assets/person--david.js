@@ -1,5 +1,5 @@
 // OneBible • person/david
-/* 撒上 16:12、16:23，红棕发与各期衣色依名录推断。具体颜色与未记载的外形为造型推断。 */
+
 BS.assets.define("person/david", {
   "costume": {
     "skin": "#c98c61",

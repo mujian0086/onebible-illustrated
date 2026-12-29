@@ -1,7 +1,7 @@
 // OneBible • costume/canaanite
 
 (function () {
-  var A=BS.assets,id="costume/canaanite",d={"label":"迦南走廊织衣候选 · 多色几何边与单侧围裹","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#b6a48c","cape":"#b58d6a","accent":"#667f78","belt":"#86634b","trim":"#9a7057"},"variants":{}};
+  var A=BS.assets,id="costume/canaanite",d={"label":"","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#b6a48c","cape":"#b58d6a","accent":"#667f78","belt":"#86634b","trim":"#9a7057"},"variants":{}};
   d.draw=function(g,x,y,o){o=o||{};return BS.figure(g,x,y,Object.assign({},o,{asset:o.wardrobeAssembly||id,costume:Object.assign({},A.costume(o.wardrobeAssembly||id),o.overrideCostume||{})}));};
   A.define(id,d);
 })();

@@ -37,8 +37,8 @@ function moduleFor(url,extra=[]){
   for(const needed of wants){if(needed===url)throw Error('Self-dependency '+url);await moduleFor(needed);}
   await Promise.all(group.map(async([key])=>{
    const [b,n]=key.split('.');
-   const c=await sdk.getChapter(b,+n,'cuv');
-   if(c?.tid!=='cuv')throw Error('CUV label unavailable for '+key);
+   const c=await sdk.getChapter(b,+n,'web');
+   if(c?.tid!=='web')throw Error('WEB label unavailable for '+key);
    window.OneBibleChapters[key]={verses:c.verses.filter(x=>String(x.v)!=='0').map(x=>({v:x.v}))};
   }));
   await add(url);

@@ -7,7 +7,7 @@ body:has(.r127-book[open]){overflow:hidden}
 body:has(.r127-book[open]) #app .motionCue{animation-play-state:paused!important}
 .r127-bar{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;min-height:57px;padding:6px 12px 7px;background:#eee6d0;border-bottom:1px solid #cec5a9}
 .r127-bar button,.r127-jump button,.r127-near,.r127-edited button,.r127-edge{background:#f6ecda;color:#454d3e;border:1px solid #b9b49a;border-radius:7px;padding:4px 8px;min-height:35px;font:550 13px/1.24 system-ui;cursor:pointer}
-.r127-bar .r127-title{background:transparent;border:0;min-height:25px;color:#3d503e;font:650 16px/1.3 Georgia,"Microsoft YaHei",serif}
+.r127-bar .r127-title{background:transparent;border:0;min-height:25px;color:#3d503e;font:650 16px/1.3 Georgia,"Cambria",serif}
 .r127-current{display:flex;align-items:center;justify-content:center;gap:2px;min-width:0;text-align:center}
 .r127-current small{color:#645f49;font-size:11px;white-space:nowrap;flex:none}
 .r127-jump{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:#e8debf;z-index:2}
@@ -18,7 +18,7 @@ body:has(.r127-book[open]) #app .motionCue{animation-play-state:paused!important
 background:linear-gradient(90deg,#dfd2b4,#f1e7cf 35%,#f1e7cf 65%,#dfd2b4)}
 .r127-seam{max-width:1000px;margin:0 auto;min-height:35vh;background:#f3ead2;border-inline:1px solid #c7b895;box-shadow:0 0 30px rgba(121,101,66,.12)}
 .r127-chapter{border-bottom:1px solid #c8bd9d;padding:0 0 28px}
-.r127-chapter-heading{font:650 clamp(20px,4vw,31px)/1.4 Georgia,"Microsoft YaHei",serif;color:#4c5744;margin:0 auto;padding:22px 16px 5px;max-width:810px}
+.r127-chapter-heading{font:650 clamp(20px,4vw,31px)/1.4 Georgia,"Cambria",serif;color:#4c5744;margin:0 auto;padding:22px 16px 5px;max-width:810px}
 .r127-chapter[data-kind=text] .r127-chapter-heading{margin-bottom:4px}
 .r127-pending{color:#766b52;font-size:13px;margin:3px auto 8px;max-width:810px;padding:0 15px}
 .r127-segment{padding-top:7px}
@@ -26,7 +26,7 @@ background:linear-gradient(90deg,#dfd2b4,#f1e7cf 35%,#f1e7cf 65%,#dfd2b4)}
 .r127-frame{background:#c3bc97;display:block;border-radius:6px;position:relative;aspect-ratio:2.42;isolation:isolate;overflow:hidden;min-height:140px}
 .r127-frame canvas,.r127-frame svg{display:block;width:100%;height:100%;position:absolute;inset:0}
 .r127-frame canvas[data-painted="0"]{visibility:hidden}
-.r127-frame[data-art-error="1"]:after{content:"这一幕暂未加载";position:absolute;top:44%;width:100%;text-align:center;color:#61583e}
+.r127-frame[data-art-error="1"]:after{content:"Scene unavailable";position:absolute;top:44%;width:100%;text-align:center;color:#61583e}
 .r127-frame .r127-pause{position:absolute;right:9px;bottom:8px;z-index:1}
 .r127-plate figcaption{display:flex;align-items:center;gap:.4rem;margin:.36rem 0 .1rem;font:400 .78rem/1.35 system-ui;color:#685d47}
 .r127-plate figcaption strong{color:#4f5843;flex:1}
@@ -35,12 +35,12 @@ background:linear-gradient(90deg,#dfd2b4,#f1e7cf 35%,#f1e7cf 65%,#dfd2b4)}
 .r127-study summary{margin:0;min-height:0;padding:.1rem 0}
 .r127-study p{margin:.25em .35em .4em}
 .r127-text{max-width:790px;margin:0 auto;padding:4px 16px 12px}
-.r127-v{margin:.32em 0 .45em;color:#393a2f;font:500 clamp(17.5px,3.9vw,24px)/1.64 Georgia,"Microsoft YaHei",serif;scroll-margin-top:15px;word-break:normal}
+.r127-v{margin:.32em 0 .45em;color:#393a2f;font:500 clamp(17.5px,3.9vw,24px)/1.64 Georgia,"Cambria",serif;scroll-margin-top:15px;word-break:normal}
 .r127-v sup{font:600 .62em/1 system-ui;vertical-align:.39em;margin-right:.28em;color:#85775a}
 .r127-v:focus{outline:1px solid #a39570;outline-offset:3px}
 .r127-edge{display:block;margin:10px auto;background:#eee4c9;color:#6b654f;font-weight:500}
 .r127-edge[hidden]{display:none}
-.r127-form-title{max-width:790px;margin:.48em auto .27em;padding:0 16px;font:650 18px/1.35 Georgia,"Microsoft YaHei",serif;color:#5b664b}
+.r127-form-title{max-width:790px;margin:.48em auto .27em;padding:0 16px;font:650 18px/1.35 Georgia,"Cambria",serif;color:#5b664b}
 .r127-edited{margin:0 auto .25rem;padding:.60rem .64rem .45rem;border-radius:7px;background:#e2ddbf;max-width:790px}
 .r127-edited button{min-height:32px;background:#efe5cd;overflow-wrap:anywhere}
 .r127-thumbnail,.r127-thumbnail svg{display:block;width:44px;height:44px;margin:auto}
@@ -68,3 +68,15 @@ background:linear-gradient(90deg,#dfd2b4,#f1e7cf 35%,#f1e7cf 65%,#dfd2b4)}
  .r127-frame{aspect-ratio:1.95}
 }
 @media(prefers-reduced-motion:reduce){.r127-flow{scroll-behavior:auto}.r127-motionplate .motionCue{animation:none!important}}
+
+.r127-book{font-family:system-ui,sans-serif}
+.r127-text,.r127-v{font-family:Georgia,serif;word-break:normal;overflow-wrap:anywhere}
+.r127-bar button{font-family:system-ui,sans-serif}
+.r127-bar .r127-title{white-space:normal;font:600 15px/1.2 Georgia,serif}
+.r127-link,.r127-edited button,.r127-plate figcaption strong,.r127-map-title,.r128-link span,.r128-map-title{overflow-wrap:anywhere;min-width:0;white-space:normal}
+.r127-jump:not([hidden]){display:flex;flex-wrap:wrap;gap:6px}
+.r127-jump select{min-width:0;max-width:51%}
+.r127-jump input{max-width:60px}
+.r127-v:has(>sup:only-child)::after,#reader p:has(>sup:only-child)::after{content:"";font-style:italic}
+.r127-v[data-empty]::after,#reader p[data-empty]::after{content:"No text at this verse number in the source edition.";font:italic 14px Georgia,serif}
+@media(max-width:500px){.r127-bar{gap:4px}.r127-bar .r127-title{font-size:14px}.r127-current{flex-wrap:wrap}.r127-plate figcaption{flex-wrap:wrap}}

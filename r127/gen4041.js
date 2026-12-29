@@ -8,22 +8,22 @@ const body=(k,g,pose,d)=>k.person(g,pose,d);
 function bundle(k,g,x,y,s,c,d){g.push().translate(x,y).scale(s,s);k.wrap(g,0,0,c,d);g.pop();}
 const JO='person/joseph-patriarch',EL='person/elder',PR='person/potiphar';
 const prison=[
- beat(1,4,'两个官员进了监里','酒政和膳长在同一处被看管，约瑟被派去照应他们。','custody','noon',0),
- beat(5,8,'同一夜的两个梦','这里只看清两人同时困惑；梦的具体内容由两人随后说出。','two-dreamers','dusk',-.1),
- beat(9,15,'酒政的梦：葡萄和杯','三根枝子、葡萄、杯子是他所述梦境；第 14 节是约瑟自己的请求。','cup-and-vine','field',.1),
- beat(16,19,'膳长的梦：三个筐','三筐和飞鸟来自梦，不画刑罚。','three-baskets','dusk',.12),
- beat(20,23,'杯子归位，约瑟未被记念','摆在宴席上的杯子和仍在监中的门形成对照。','forgotten','dusk',.1)
+ beat(1,4,'Two officials in prison','','custody','noon',0),
+ beat(5,8,'Two dreams on the same night','','two-dreamers','dusk',-.1),
+ beat(9,15,'Grapes and a cup','','cup-and-vine','field',.1),
+ beat(16,19,'Three baskets','','three-baskets','dusk',.12),
+ beat(20,23,'The cupbearer forgets Joseph','','forgotten','dusk',.1)
 ];
 const pharaoh=[
- beat(1,8,'法老的梦：尼罗河与麦穗','同一朝夜有两段梦，牛与麦穗只按讲述入画。','royal-dream','sunrise',.16),
- beat(9,13,'酒政开口回想','酒政记起监中发生的事，面对法老复述。','remembers','dusk',.2),
- beat(14,16,'约瑟从监里被召来','画门内外的光线差别，只用画面标出地点转变。','summoned','sunrise',-.15),
- beat(17,24,'两组牛、两组穗','第17–21节讲河边先后出现的牛；第22–24节改讲麦穗。','two-images','field',.2),
- beat(25,32,'两个梦指向同一件事','七丰年与七荒年用并列形状呈现；不把颜色当真实年代表。','two-sevens','yard',0),
- beat(33,36,'把丰年的粮储下来','陶罐、粮仓和逐年存粮是约瑟对法老的建议；未宣称一座具体考古建筑。','store-advice','yard',.05),
- beat(37,45,'戒指、细麻与车','三件物件跟着经文提示约瑟的新职分；衣服纹样是演绎。','commission','sunrise',.1),
- beat(46,52,'粮堆起来；家中有了两个孩子','粮仓和家中用两个空间表现；孩子不做历史肖像。','plenty','field',.12),
- beat(53,57,'荒年到来，仓门打开','同一粮仓从储存转到给人取粮，与先前预备相接。','open-granaries','dusk',.17)
+ beat(1,8,'Pharaoh dreams of cows and grain','','royal-dream','sunrise',.16),
+ beat(9,13,'The cupbearer remembers','','remembers','dusk',.2),
+ beat(14,16,'Joseph is summoned','','summoned','sunrise',-.15),
+ beat(17,24,'Cows and heads of grain','','two-images','field',.2),
+ beat(25,32,'Two dreams, one meaning','','two-sevens','yard',0),
+ beat(33,36,'Store grain in the good years','','store-advice','yard',.05),
+ beat(37,45,'A ring, fine linen and a chariot','','commission','sunrise',.1),
+ beat(46,52,'Grain and two sons','','plenty','field',.12),
+ beat(53,57,'The storehouses open','','open-granaries','dusk',.17)
 ];
 for(const [i,c]of [
  [1,[[-.67,1.4,15.7],[-.64,1.28,12.1],[-.60,1.09,8.5]]],

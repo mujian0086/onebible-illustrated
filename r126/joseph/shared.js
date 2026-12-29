@@ -1,4 +1,4 @@
-/* 素材共用的画法：四足动物骨架（含接触阴影、卷毛羊簇、驮包驴鞍）、树冠的团、不规则的团。各素材文件通过 BS.assetKit 取用。 */
+
 (function () {
   var U = BS.util, TAU = Math.PI * 2, PI = Math.PI, hash = U.hash, mix = U.mix;
   function ink(g) { return g.style.line.ink; }
@@ -7,15 +7,15 @@
     if (h * g.px < 4 * g.dpr) { g.rect(x - h * 0.5, y + h * 0.4, h, h * 0.5, { fill: body, flat: true }); return; }
     if (BS.kitbash) BS.kitbash.track(o.wool ? 'quad-wool' : (o.pack ? 'quad-pack' : 'quad'), g);
     g.push().translate(x, y).scale(f * h, h); var sb = g.seedBase; g.seedBase = (o.seed || 0) * 53;
-    /* 接地阴影 */
+    
     g.ellipse(0.05, 0, 0.54, 0.06, { fill: '#3a2a20', alpha: 0.16, flat: true });
-    /* 四足与蹄 */
+    
     for (i = 0; i < 4; i++) {
       var lx = [-0.35, -0.24, 0.24, 0.35][i], k = (i % 2 ? -1 : 1) * sw, lcol = i % 2 ? U.shade(dark, -0.18) : dark;
       g.poly([[lx - 0.045, lg], [lx + 0.045, lg], [lx + k + 0.032, 0.04], [lx + k - 0.032, 0.04]], { fill: lcol, stroke: INK, lw: 'hair', flat: true });
       g.ellipse(lx + k + 0.01, 0.025, 0.045, 0.026, { fill: '#3a302a', flat: true });
     }
-    /* 躯干：羊类用蓬松扇贝卷毛轮廓，其它四足用受光分色椭躯 */
+    
     if (o.wool && BS.kitbash) {
       BS.kitbash.foliageCluster(g, 0, lg + 0.22, 0.54, (o.fat || 0.28) * 1.15, body, (o.seed || 1) * 3, { lobes: 14, elev: 0.7, noHighlight: true });
       g.ellipse(-0.04, lg + 0.3, 0.4, (o.fat || 0.28) * 0.58, { fill: U.shade(body, 0.12), alpha: 0.45, flat: true });
@@ -24,7 +24,7 @@
       g.ellipse(-0.04, lg + 0.28, 0.42, (o.fat || 0.28) * 0.52, { fill: U.shade(body, 0.1), alpha: 0.35, flat: true });
     }
     if (o.wool && g.px * h > 16 * g.dpr) for (i = 0; i < 7; i++) g.arc(-0.34 + i * 0.11, lg + 0.18 + (i % 2) * 0.1, 0.068, 0.3, 2.6, { stroke: mix(body, '#6b5a40', 0.45), lw: 'hair', flat: true });
-    /* 驴子行囊：编织鞍毯 + 藤编驮筐 + 卷毯（对照 R1_01_lineup / R1_02_moriah） */
+    
     if (o.pack) {
       g.poly([[-0.26, lg + 0.44], [0.22, lg + 0.45], [0.24, lg + 0.08], [-0.28, lg + 0.08]], { fill: '#a4492f', stroke: INK, lw: 'hair', elev: 0.4, seed: 11 });
       g.polyline([[-0.24, lg + 0.14], [0.22, lg + 0.14]], { stroke: '#e8d8b0', lw: 0.032, flat: true });

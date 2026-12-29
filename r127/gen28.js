@@ -1,11 +1,11 @@
 (function(){'use strict';const A=BS.assets,HASH=BS.util.hash;
  const B=[
-  {a:1,b:5,title:'别是巴 · 父子告别',text:'以撒给雅各祝福，巴旦·亚兰是目的地，不是这一幕身后的城。',spot:'place/beersheba',cam:[[-.15,2.17,21.0],[-.25,1.58,11.0],[.04,1.17,7.5]],pal:['#d5c5a7','#c6ae88','#ad9374','#b49976','#e1caa5']},
-  {a:6,b:9,title:'家族另一侧 · 以扫',text:'以扫按自己的判断另娶；玛哈拉的长相、场地和衣服均未记。',spot:'place/beersheba',cam:[[.64,2.09,20.0],[.71,1.67,11.4],[.91,1.02,7.82]],pal:['#d2c1a4','#bbaa86','#a18c73','#ae9576','#d9bf99']},
-  {a:10,b:11,title:'日落 · 雅各停在路上',text:'路上的石从枕处保留到清晨。这一幕不标实际地点，日落与枕石来自经文。',spot:'place/bethel',cam:[[.0,2.59,21.5],[-.62,1.72,10.75],[-1.06,.90,6.8]],pal:['#929e95','#89998b','#8d907b','#857e67','#ada480']},
-  {a:12,b:15,title:'梦中 · 梯、阶与应许',text:'和合本作「梯子」；也可读作阶。画用两条纸带，神不画形体，使者不补翅膀或固定人数。',spot:'place/bethel',cam:[[.15,3.52,22.35],[1.42,3.0,14.9],[.25,2.48,10.6]],pal:['#7f8f88','#929c8a','#879681','#777a67','#bdbaa0']},
-  {a:16,b:19,title:'破晓 · 从枕石到立石',text:'醒来、立石、浇油、给路斯起名。近处是油留下的浅痕；地貌只是地区类比。',spot:'place/bethel',cam:[[.15,2.28,20.5],[-.33,1.40,11.3],[-.72,.88,6.7]],pal:['#c2baa4','#a7a88e','#9b9a7f','#aea086','#d5c2a5']},
-  {a:20,b:22,title:'在立石旁 · 所作的许愿',text:'保佑、食物、衣服、回家与十分之一，保留经文的条件句，不画成已经应验。',spot:'place/bethel',cam:[[.03,2.18,21.4],[-.09,1.47,11.5],[-.32,1.02,6.9]],pal:['#cbc2a5','#aca98b','#a39e80','#b7a280','#d7c5a4']},
+  {a:1,b:5,title:'Isaac blesses Jacob',text:'',spot:'place/beersheba',cam:[[-.15,2.17,21.0],[-.25,1.58,11.0],[.04,1.17,7.5]],pal:['#d5c5a7','#c6ae88','#ad9374','#b49976','#e1caa5']},
+  {a:6,b:9,title:'Esau and his family',text:'',spot:'place/beersheba',cam:[[.64,2.09,20.0],[.71,1.67,11.4],[.91,1.02,7.82]],pal:['#d2c1a4','#bbaa86','#a18c73','#ae9576','#d9bf99']},
+  {a:10,b:11,title:'A stone at sunset',text:'',spot:'place/bethel',cam:[[.0,2.59,21.5],[-.62,1.72,10.75],[-1.06,.90,6.8]],pal:['#929e95','#89998b','#8d907b','#857e67','#ada480']},
+  {a:12,b:15,title:'The stairway in a dream',text:'',spot:'place/bethel',cam:[[.15,3.52,22.35],[1.42,3.0,14.9],[.25,2.48,10.6]],pal:['#7f8f88','#929c8a','#879681','#777a67','#bdbaa0']},
+  {a:16,b:19,title:'A stone becomes a pillar',text:'',spot:'place/bethel',cam:[[.15,2.28,20.5],[-.33,1.40,11.3],[-.72,.88,6.7]],pal:['#c2baa4','#a7a88e','#9b9a7f','#aea086','#d5c2a5']},
+  {a:20,b:22,title:'A vow at Bethel',text:'',spot:'place/bethel',cam:[[.03,2.18,21.4],[-.09,1.47,11.5],[-.32,1.02,6.9]],pal:['#cbc2a5','#aca98b','#a39e80','#b7a280','#d7c5a4']},
  ];
  const beat=v=>B.findIndex(o=>v>=o.a&&v<=o.b),pg=(g,ps,color,alpha=1)=>g.poly(ps,{fill:color,alpha,flat:true}),ln=(g,ps,color,w=.035,alpha=1)=>g.polyline(ps,{stroke:color,lw:w,alpha,flat:true});
  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,seed=(j,k)=>HASH(j,k);

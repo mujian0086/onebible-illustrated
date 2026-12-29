@@ -1,8 +1,8 @@
 // OneBible • prop/wood-bundle
-/* 素材 prop/wood-bundle */
+
 (function () {
   var A = BS.assets, U = BS.util, K = BS.assetKit, TAU = Math.PI * 2, PI = Math.PI, hash = U.hash, mix = U.mix, ink = K.ink, quad = K.quad, blob = K.blob, puff = K.puff;
-  A.define('prop/wood-bundle', { terms: { zh: ['柴'], en: ['wood'], ja: ['薪'] }, draw: function (g, x, y, o) {
+  A.define('prop/wood-bundle', { terms: { zh: [''], en: ['wood'], ja: [''] }, draw: function (g, x, y, o) {
     var H = o.H || 1.5, i, KB = BS.kitbash;
     g.push().translate(x, y).rotate(-0.22);
     if (KB) {

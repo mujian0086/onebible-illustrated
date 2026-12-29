@@ -1,5 +1,5 @@
 // OneBible • person/ruth
-/* 得 1:4、2:3，拾穗时期，头巾与服色依名录推断。具体颜色与未记载的外形为造型推断。 */
+
 BS.assets.define("person/ruth", {
   "costume": {
     "skin": "#c98c61",

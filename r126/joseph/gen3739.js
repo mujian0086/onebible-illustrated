@@ -4,69 +4,69 @@ const K=BS.chapterRecipe,A=BS.assets,U=BS.util;
 const {beat,asset,body,dots,stepped,oak,post,pots,label}=OneBibleR120;
 const J='person/jacob',JO='person/joseph-patriarch',Y='person/judah-patriarch',P='person/potiphar',EW='person/egyptian-woman',T='person/woman',EL='person/elder',S='person/shepherd';
 const g37=[
- beat(1,4,'牧野 · 雅各给的衣裳','近看才看清彩衣。颜色是可认的识别设计，不认作实际纹样，也不与创39留下的衣服混同。','coated','field',-.15),
- beat(5,8,'第一个梦 · 禾捆','一捆站起，周围弯向它。不是田里真的发生此事。','sheaf-dream','dream',.1),
- beat(9,11,'第二个梦 · 日月与星','十一颗星由经文明确。日、月、十一点沿一条下俯弧线；父亲的责备在正文。','star-dream','dream',.0),
- beat(12,14,'离开希伯谷 · 去示剑','一条山路连远景，维持创35幔利与创34示剑地景。路线只是阅读方向。','sent','ridge',.3),
- beat(15,17,'问路 · 改往多坍','从山路转向另一片谷坡。第17节切到多坍，不把问路人当成已见的兄长。','ask-dothan','field',.27),
- beat(18,22,'谷两边 · 尚未走到一起','画中的远近关系对应原文；谈话内容由经文，不复演加害计划。','apart','yard',.1),
- beat(23,24,'无水的坑','剖面把泥土、岩面和干底分开。身体动作不画，衣服留在地面是视觉线索。','dry-pit','noon',.20),
- beat(25,28,'商队经过 · 南去','同一处干坑和一线坡，远处骆驼来，向埃及去。没有交易伤害画面，不画铸币。','southbound','dusk',.15),
- beat(29,32,'留在迦南的衣裳','坑边找不到人；后续只用空衣形过渡，深色折纹不是展示伤口。','left-coat','yard',.30),
- beat(33,35,'父亲眼前的衣裳','画家中哀恸和衣裳；父亲的推断留在话中，不画野兽做成事实。','mourning','dusk',-.40),
- beat(36,36,'在埃及 · 约瑟交给波提乏','色带转向埃及场景，相同门、铺面和颜色将在39章继续。中间的创38叙述的是犹大家。','egypt-threshold','sunrise',.23)
+ beat(1,4,'A robe from Jacob','','coated','field',-.15),
+ beat(5,8,'The sheaves','','sheaf-dream','dream',.1),
+ beat(9,11,'The sun, moon and stars','','star-dream','dream',.0),
+ beat(12,14,'From Hebron toward Shechem','','sent','ridge',.3),
+ beat(15,17,'Directions to Dothan','','ask-dothan','field',.27),
+ beat(18,22,'Across the valley','','apart','yard',.1),
+ beat(23,24,'An empty pit','','dry-pit','noon',.20),
+ beat(25,28,'A caravan travels south','','southbound','dusk',.15),
+ beat(29,32,'The robe left in Canaan','','left-coat','yard',.30),
+ beat(33,35,'Jacob sees the robe','','mourning','dusk',-.40),
+ beat(36,36,'Joseph reaches Egypt','','egypt-threshold','sunrise',.23)
 ];
 g37[2].camera=[[0,1.65,13.6],[0,1.66,11.5],[0,1.62,10.1]];
 g37[6].camera=[[.20,1.53,17.5],[.20,.81,10.80],[.20,.21,7.85]];
 const c37={
- 3:{time:'第一次出现彩衣',tags:{object:'Canaan coat'}},7:{time:'梦一 · 中间直立的禾捆',tags:{dream:'sheaves'}},
- 9:{time:'梦二 · 日、月、十一星',tags:{dream:'11 stars plus two lights'}},14:{time:'出希伯谷，往示剑',tags:{path:'Hebron to Shechem'}},
- 17:{time:'多坍 · 寻到哥哥们',tags:{site:'Dothan, regional'}},24:{time:'坑是干的',tags:{pit:'dry, five geologic bands'}},
- 25:{time:'骆驼驮货经过',tags:{caravan:'packs, three named materials in text'}},28:{time:'被卖南去 · 不画交易伤害',tags:{depiction:'departure only'}},
- 32:{time:'衣裳拿给父亲认',tags:{object:'same Canaan coat'}},33:{time:'父亲的推断，不是画中事件',tags:{depiction:'no animal attack'}},
- 36:{time:'本卷首次抵达埃及',tags:{link:'GEN.39.1 same gate'}}
+ 3:{time:'',tags:{object:'Canaan coat'}},7:{time:'',tags:{dream:'sheaves'}},
+ 9:{time:'',tags:{dream:'11 stars plus two lights'}},14:{time:'',tags:{path:'Hebron to Shechem'}},
+ 17:{time:'',tags:{site:'Dothan, regional'}},24:{time:'',tags:{pit:'dry, five geologic bands'}},
+ 25:{time:'',tags:{caravan:'packs, three named materials in text'}},28:{time:'',tags:{depiction:'departure only'}},
+ 32:{time:'',tags:{object:'same Canaan coat'}},33:{time:'',tags:{depiction:'no animal attack'}},
+ 36:{time:'',tags:{link:'GEN.39.1 same gate'}}
 };
 const g38=[
- beat(1,5,'亚杜兰与分开的家','地景与约瑟远去的方向不同；三个陶器仅引导读到书亚女儿与珥、俄南、示拉的段落。','adullam','yard',-.12),
- beat(6,10,'她玛、珥与俄南','两个空位区分两次死亡。正文仍完整，不表演亲密行为或补出死因。','empty-mats','dusk',.13),
- beat(11,13,'回父家 · 经文说过了许久','屋边有一位等待的人，再切到较远的剪羊毛道路。没有足够依据给屋址定位。','waiting','ridge',.07),
- beat(14,18,'伊拿印路旁 · 三样凭证','叙事留在门外，用帕子、印、带、杖辨段落；不演出交易中的亲密行为。','road-pledge','field',.11),
- beat(19,23,'带山羊羔去 · 人已离开','原来的道路保持，门边空了；去找的人带来山羊羔。','undelivered','noon',.30),
- beat(24,26,'三个月后 · 她玛送来物件','威胁不演出，画面给印、带和杖及承认的场面，不把她玛盖在判词下。','recognition','yard',.21),
- beat(27,30,'两名孩子 · 一根红线','红线放在一件包布外作次序记号，不表现生产。法勒斯先出生，谢拉有红线。','twins','sunrise',.17)
+ beat(1,5,'Judah goes to Adullam','','adullam','yard',-.12),
+ beat(6,10,'Tamar, Er and Onan','','empty-mats','dusk',.13),
+ beat(11,13,'Back in her father’s house','','waiting','ridge',.07),
+ beat(14,18,'Three pledges by the road','','road-pledge','field',.11),
+ beat(19,23,'The search with the young goat','','undelivered','noon',.30),
+ beat(24,26,'Tamar sends the pledges','','recognition','yard',.21),
+ beat(27,30,'Two children and a scarlet thread','','twins','sunrise',.17)
 ];
 const c38={
- 5:{time:'珥、俄南与示拉',tags:{objects:'three household jars'}},
- 9:{time:'亲密叙事由原文说明',tags:{depiction:'two empty mats'}},
- 11:{time:'她玛回父亲家',tags:{place:'father household'}},
- 14:{time:'伊拿印门口 · 蒙帕',tags:{place:'Enaim, schematic'}},
- 18:{time:'印、带子、杖',tags:{pledge:['seal','cord','staff']}},
- 20:{time:'送来山羊羔，却找不着她',tags:{action:'undelivered goat'}},
- 24:{time:'约三个月后 · 威胁由原文叙述',tags:{depiction:'no violence'}},
- 25:{time:'三样物件重新出现',tags:{pledge:['seal','cord','staff']}},
- 26:{time:'犹大承认自己的过错',tags:{focus:'acknowledgment'}},
- 29:{time:'法勒斯先出生',tags:{order:['法勒斯','谢拉']}},
- 30:{time:'谢拉有红线',tags:{object:'red thread on second cloth'}}
+ 5:{time:'',tags:{objects:'three household jars'}},
+ 9:{time:'',tags:{depiction:'two empty mats'}},
+ 11:{time:'',tags:{place:'father household'}},
+ 14:{time:'',tags:{place:'Enaim, schematic'}},
+ 18:{time:'',tags:{pledge:['seal','cord','staff']}},
+ 20:{time:'',tags:{action:'undelivered goat'}},
+ 24:{time:'',tags:{depiction:'no violence'}},
+ 25:{time:'',tags:{pledge:['seal','cord','staff']}},
+ 26:{time:'',tags:{focus:'acknowledgment'}},
+ 29:{time:'',tags:{order:['','']}},
+ 30:{time:'',tags:{object:'red thread on second cloth'}}
 };
 const g39=[
- beat(1,1,'过了埃及的门','从创37的最后一幕进入相同门。埃及的分带、浅亚麻和储藏空间是有来源的风格类比。','arrival','sunrise',.23),
- beat(2,6,'田间与家务','前景器皿、中景一间储藏室，后面是田。看得出管理事务，不编写当时的账册字样。','estate','noon',.08),
- beat(7,10,'进退分开的两个人','保持距离，通过两扇门交代拒绝和避开；原文不删，敏感对话不作肢体表演。','apart-doors','yard',.24),
- beat(11,13,'衣裳留在门内','主角已经走出门。画面只有衣裳和开的门，不演出抓扯、性场景或虚构身体接触。','left-linen','noon',.08),
- beat(14,19,'在两拨听众面前的说法','衣裳仍是原物；空间分别指家里的人和回家的波提乏，指控不被画成发生的事。','allegation','dusk',.21),
- beat(20,21,'监里 · 新的边界','看门框、台阶与光线，不用后世铁牢的形制当成史实。','detention','dream',.13),
- beat(22,23,'监里再一次交托','同一狭院，从被带进来到受托做事。复用家务镜头里的器物排列，但地点仍是监里。','entrusted','ridge',.18)
+ beat(1,1,'At the gate in Egypt','','arrival','sunrise',.23),
+ beat(2,6,'House and field','','estate','noon',.08),
+ beat(7,10,'Joseph refuses','','apart-doors','yard',.24),
+ beat(11,13,'A garment left behind','','left-linen','noon',.08),
+ beat(14,19,'Two accounts of the garment','','allegation','dusk',.21),
+ beat(20,21,'The prison','','detention','dream',.13),
+ beat(22,23,'Responsibility in prison','','entrusted','ridge',.18)
 ];
 const c39={
- 1:{time:'与创37:36同一入口',tags:{link:'GEN.37.36 same gate'}},
- 4:{time:'交托家中的管理',tags:{place:'Egyptian household'}},
- 6:{time:'主人吃的饭是例外',tags:{object:'meal dish in separate recess'}},
- 10:{time:'不与她在一处',tags:{depiction:'separate doorways'}},
- 12:{time:'衣裳留下；约瑟已出去',tags:{object:'Egyptian linen, not Canaan coat',depiction:'no bodily contact'}},
- 16:{time:'把衣裳留在那里',tags:{object:'same Egyptian linen'}},
- 19:{time:'主人听到的是她的指控',tags:{focus:'reported speech, not depicted as fact'}},
- 20:{time:'人物改变空间，不演示拘禁动作',tags:{place:'conceptual prison'}},
- 22:{time:'监里也有受托的事',tags:{place:'same prison',focus:'second stewardship'}}
+ 1:{time:'',tags:{link:'GEN.37.36 same gate'}},
+ 4:{time:'',tags:{place:'Egyptian household'}},
+ 6:{time:'',tags:{object:'meal dish in separate recess'}},
+ 10:{time:'',tags:{depiction:'separate doorways'}},
+ 12:{time:'',tags:{object:'Egyptian linen, not Canaan coat',depiction:'no bodily contact'}},
+ 16:{time:'',tags:{object:'same Egyptian linen'}},
+ 19:{time:'',tags:{focus:'reported speech, not depicted as fact'}},
+ 20:{time:'',tags:{place:'conceptual prison'}},
+ 22:{time:'',tags:{place:'same prison',focus:'second stewardship'}}
 };
 function joseph(k,g,x,y,f,pose,d,where,coat=false,h=1.62){
  const dft=A.costume(JO,where==='can'?'youth':'egypt');

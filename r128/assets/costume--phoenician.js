@@ -1,7 +1,7 @@
 // OneBible • costume/phoenician
 
 (function () {
-  var A=BS.assets,id="costume/phoenician",d={"label":"腓尼基沿岸富商候选 · 长袍与窄紫边","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#baa083","cape":"#8a7a78","accent":"#806979","belt":"#8c684e","trim":"#9c846e"},"variants":{}};
+  var A=BS.assets,id="costume/phoenician",d={"label":"","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#baa083","cape":"#8a7a78","accent":"#806979","belt":"#8c684e","trim":"#9c846e"},"variants":{}};
   d.draw=function(g,x,y,o){o=o||{};return BS.figure(g,x,y,Object.assign({},o,{asset:o.wardrobeAssembly||id,costume:Object.assign({},A.costume(o.wardrobeAssembly||id),o.overrideCostume||{})}));};
   A.define(id,d);
 })();

@@ -1,5 +1,5 @@
 // OneBible • person/mary-mother
-/* 路 1:27、2:7，青年女子，头巾为推断，传统蓝外袍仅在可选包中启用。具体颜色与未记载的外形为造型推断。 */
+
 BS.assets.define("person/mary-mother", {
   "costume": {
     "skin": "#c98c61",

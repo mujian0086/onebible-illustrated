@@ -3,10 +3,10 @@
 .r128-paint{aspect-ratio:2.25;box-shadow:inset 0 0 0 1px #0001;background:#d9caa3}
 .r128-maps{display:grid;gap:9px;margin:9px auto 3px;padding:0 11px;max-width:816px;color:#3d4638;box-sizing:border-box}
 .r128-map,.r128-map *{box-sizing:border-box}
-.r128-map{--line-ink:#9b976b;position:relative;margin:0;padding:13px 13px 14px;border:1px solid #ccc29e;border-radius:7px;background:linear-gradient(120deg,#e0dfbd,#eae0c4 85%);font:400 14px/1.5 Georgia,"Microsoft YaHei",serif}
+.r128-map{--line-ink:#9b976b;position:relative;margin:0;padding:13px 13px 14px;border:1px solid #ccc29e;border-radius:7px;background:linear-gradient(120deg,#e0dfbd,#eae0c4 85%);font:400 14px/1.5 Georgia,"Cambria",serif}
 .r128-map-title{color:#43533e;font-weight:650;margin:0 0 .64rem;padding:0}
 .r128-nodes,.r128-pairing{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap}
-.r128-link{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;word-break:normal;overflow-wrap:anywhere;min-width:0;min-height:44px;flex:1 1 70px;margin:0;background:#f8efd8;color:#344a3d;border:1px solid #c5b78f;border-radius:4px;padding:6px;cursor:pointer;font:600 14px/1.45 Georgia,"Microsoft YaHei",serif}
+.r128-link{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;word-break:normal;overflow-wrap:anywhere;min-width:0;min-height:44px;flex:1 1 70px;margin:0;background:#f8efd8;color:#344a3d;border:1px solid #c5b78f;border-radius:4px;padding:6px;cursor:pointer;font:600 14px/1.45 Georgia,"Cambria",serif}
 .r128-link span{display:block;color:inherit}
 .r128-link small{font:400 11px/1.4 system-ui;color:#675c40}
 .r128-link:is(:focus-visible,:hover){outline:2px solid #496953;outline-offset:2px;background:#fff9e6}

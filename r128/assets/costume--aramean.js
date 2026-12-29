@@ -1,7 +1,7 @@
 // OneBible • costume/aramean
 
 (function () {
-  var A=BS.assets,id="costume/aramean",d={"label":"萨姆阿尔旁证 · 领口交叠与沿衣边下坠的披幅","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#a69682","cape":"#76806b","accent":"#a9986c","belt":"#806b52","trim":"#858467"},"variants":{}};
+  var A=BS.assets,id="costume/aramean",d={"label":"","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#a69682","cape":"#76806b","accent":"#a9986c","belt":"#806b52","trim":"#858467"},"variants":{}};
   d.draw=function(g,x,y,o){o=o||{};return BS.figure(g,x,y,Object.assign({},o,{asset:o.wardrobeAssembly||id,costume:Object.assign({},A.costume(o.wardrobeAssembly||id),o.overrideCostume||{})}));};
   A.define(id,d);
 })();

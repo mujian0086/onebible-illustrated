@@ -1,12 +1,12 @@
 // OneBible • fx/heaven-light
-/* 素材 fx/heaven-light */
+
 (function () {
   var A = BS.assets, U = BS.util, K = BS.assetKit, TAU = Math.PI * 2, PI = Math.PI, hash = U.hash, mix = U.mix, ink = K.ink, quad = K.quad, blob = K.blob, puff = K.puff;
-  A.define('fx/heaven-light', { terms: { zh: ['从天上', '耶和华的使者'], en: ['from heaven', 'angel of the LORD'], ja: ['天から', '主の御使い'] }, draw: function (g, x, y, o) {
+  A.define('fx/heaven-light', { terms: { zh: ['', ''], en: ['from heaven', 'angel of the LORD'], ja: ['', ''] }, draw: function (g, x, y, o) {
     var a = o.alpha == null ? 1 : o.alpha, t = g.t, i, s, tx = o.tx != null ? o.tx : x - 2, ty = o.ty != null ? o.ty : y - 16;
     if (a <= 0.01) return;
     if (BS.kitbash) BS.kitbash.track('heavenLight', g);
-    /* 分层柔和体积光束：沿光柱纵向分 4 段渐隐，兼容所有画风且可被预览器量测轮廓 */
+    
     var segs = 4;
     for (i = 0; i < 4; i++) {
       var w0 = 1.2 + i * 0.9, w1 = 3.2 + i * 2.4;

@@ -11,13 +11,13 @@
     && p.ch > 0 && p.ch <= T.books[p.book][0];
   let pos = {book:'GEN', ch:1, v:'1'};
   try {
-    const saved = JSON.parse(localStorage.getItem('onebible:r128:bookmark-v1'));
+    const saved = JSON.parse(localStorage.getItem('onebible:web128:bookmark-v1'));
     if (valid(saved)) pos = saved;
   } catch {}
   function getChapter(b, c) {
-    const data = window.CuvText[b + '.' + c];
+    const data = window.WebText[b + '.' + c];
     if (!data) return null;
-    return {book:b, ch:c, tid:'cuv', bookName:T.books[b][1],
+    return {book:b, ch:c, tid:'web', bookName:T.books[b][1],
       verses:data.map(([v,text]) => ({v,text}))};
   }
   function show() {
@@ -33,7 +33,7 @@
     for (const {v,text} of c.verses) {
       const row = document.createElement('p');
       const num = document.createElement('sup');
-      row.dataset.n = v;
+      row.dataset.n = v; if (!text) row.dataset.empty = "true";
       num.textContent = v;
       row.append(num, document.createTextNode(text));
       article.append(row);
@@ -47,7 +47,7 @@
   function navigate(b,c,v) {
     if (!valid({book:b,ch:c})) return;
     pos = {book:b,ch:c,v:v || '1'};
-    window.dispatchEvent(new CustomEvent('onebible:r128:native-choice',
+    window.dispatchEvent(new CustomEvent('onebible:web128:native-choice',
       {detail:{book:b,ch:c,verse:pos.v}}));
     show();
   }
@@ -55,7 +55,7 @@
   book.onchange = () => { chapter.max = T.books[book.value][0]; chapter.value = 1; };
   bar.onsubmit = e => { e.preventDefault(); navigate(book.value,+chapter.value,'1'); };
   window.OneBible = Object.freeze({
-    getState: () => ({main:'cuv',view:'read',pos:{...pos}}),
+    getState: () => ({main:'web',view:'read',pos:{...pos}}),
     getChapter, navigate, on: (name,fn) => {if (name === 'chapter:render') listeners.push(fn);}
   });
   show();

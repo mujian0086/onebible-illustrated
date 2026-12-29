@@ -1,7 +1,7 @@
 // OneBible • costume/philistine
 
 (function () {
-  var A=BS.assets,id="costume/philistine",d={"label":"非利士衣装候选 · 短下摆和双层宽带","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","cut":"tunic","legs":"bare","sleeves":"short","garment":"#c0a48b","cape":"#947a70","accent":"#8e6d59","belt":"#8b624f","trim":"#8a755f"},"variants":{}};
+  var A=BS.assets,id="costume/philistine",d={"label":"","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","cut":"tunic","legs":"bare","sleeves":"short","garment":"#c0a48b","cape":"#947a70","accent":"#8e6d59","belt":"#8b624f","trim":"#8a755f"},"variants":{}};
   d.draw=function(g,x,y,o){o=o||{};return BS.figure(g,x,y,Object.assign({},o,{asset:o.wardrobeAssembly||id,costume:Object.assign({},A.costume(o.wardrobeAssembly||id),o.overrideCostume||{})}));};
   A.define(id,d);
 })();

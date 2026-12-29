@@ -3,29 +3,29 @@
 const mk=(a,b,title,text,profile,palette,ground,camera,people,phone=.83)=>({a,b,title,text,profile,palette,ground,camera,people,phone});
 const J='person/jacob',L='person/laban',R='person/rachel',H='person/leah';
 const beats=[
- mk(1,8,'拉结的话与辟拉的孩子','只画人物与襁褓示意，辟拉无固定肖像；经文不由旁白改写。','household','yard','haran',[[.2,2.45,16.9],[.15,1.48,10],[.0,1.0,6.7]],[[J,-1.24,.13,1],[R,1.33,.15,-1]]),
- mk(9,13,'另一段家庭记事','悉帕与辟拉是两个人。图中不借用同一张脸，姓名仍在经文和原注里。','household','yard','haran',[[.1,2.32,16.4],[.22,1.57,9.8],[.07,1.05,6.4]],[[H,-.79,.15,1]]),
- mk(14,16,'割麦时 · 风茄','画的是田野、植物和交谈。经文里的孩子被提及但不捏造相貌，亲密内容只留原文。','harvest','field','haran',[[.1,2.39,16.3],[.29,1.46,9.5],[.13,.99,6.2]],[[H,-1.10,.12,1],[R,1.21,.13,-1]]),
- mk(17,24,'襁褓与命名','利亚、拉结各段顺序照原文。用同一院落和重新取景区分时间，不画神、生产或虚构日期。','household','yard','haran',[[.1,2.35,17.0],[.19,1.48,9.5],[.15,1.04,6.35]],[]),
- mk(25,31,'回乡的请求与新工价','两个家庭之间的谈判，不把任何一句对话当成已经发生的行动。','negotiation','noon','padan',[[.2,2.4,17.9],[.12,1.45,10.2],[.07,1.02,6.5]],[[J,-1.50,.12,1],[L,1.61,.12,-1]]),
- mk(32,36,'从群里挑出羊','看深浅、斑点、条纹，记住拉班把挑出来的那批交给儿子后拉开三天路程。','sorting','field','padan',[[0,2.40,18.3],[.23,1.38,11.50],[.65,.93,6.70]],[[J,-1.18,.13,1]]),
- mk(37,42,'嫩枝、水槽与分群','近看褪皮纹和水槽。并排表现经文所述做法与羊群差异，不把枝条写成动物遗传学。','watering','field','padan',[[.26,2.38,18.4],[.07,1.4,10.8],[.13,.94,6.6]],[[J,-2.14,.08,1,'crouch']]),
- mk(43,43,'羊群与行装增多','经文列出羊群、仆婢、骆驼和驴；此处是景象一角，不替经文统计数量。','growth','sunrise','padan',[[0,2.7,18.5],[.04,1.61,12.2],[.2,1.12,7.55]],[[J,-.52,.11,1,'walk']])
+ mk(1,8,'Rachel and the sons of Bilhah','','household','yard','haran',[[.2,2.45,16.9],[.15,1.48,10],[.0,1.0,6.7]],[[J,-1.24,.13,1],[R,1.33,.15,-1]]),
+ mk(9,13,'The family of Zilpah','','household','yard','haran',[[.1,2.32,16.4],[.22,1.57,9.8],[.07,1.05,6.4]],[[H,-.79,.15,1]]),
+ mk(14,16,'Mandrakes at harvest','','harvest','field','haran',[[.1,2.39,16.3],[.29,1.46,9.5],[.13,.99,6.2]],[[H,-1.10,.12,1],[R,1.21,.13,-1]]),
+ mk(17,24,'The naming of Joseph','','household','yard','haran',[[.1,2.35,17.0],[.19,1.48,9.5],[.15,1.04,6.35]],[]),
+ mk(25,31,'A new agreement over wages','','negotiation','noon','padan',[[.2,2.4,17.9],[.12,1.45,10.2],[.07,1.02,6.5]],[[J,-1.50,.12,1],[L,1.61,.12,-1]]),
+ mk(32,36,'Selecting the flock','','sorting','field','padan',[[0,2.40,18.3],[.23,1.38,11.50],[.65,.93,6.70]],[[J,-1.18,.13,1]]),
+ mk(37,42,'Branches at the troughs','','watering','field','padan',[[.26,2.38,18.4],[.07,1.4,10.8],[.13,.94,6.6]],[[J,-2.14,.08,1,'crouch']]),
+ mk(43,43,'Growing flocks','','growth','sunrise','padan',[[0,2.7,18.5],[.04,1.61,12.2],[.2,1.12,7.55]],[[J,-.52,.11,1,'walk']])
 ];
 const captions={
- 6:{text:'第 6 节记「但」。身份与起名用下方和合本原文，图中襁褓不画脸。',time:'但 · 伸冤',tags:{name:'但'}},
- 8:{text:'第 8 节记「拿弗他利」。台词出自拉结，经文里的相争不补成动手的画面。',time:'拿弗他利 · 相争',tags:{name:'拿弗他利'}},
- 11:{time:'迦得 · 万幸',tags:{name:'迦得'}},13:{time:'亚设 · 有福',tags:{name:'亚设'}},
- 14:{time:'割麦子的时候',text:'风茄按常见释读画为低矮叶丛。作物品种、植株位置与古今用途都不取作事实。',tags:{plant:'mandrake depiction'}},
- 16:{time:'到了晚上',palette:'dusk',text:'雅各从田里回来。镜头留在院门外，亲密细节照原文但不演出。',tags:{night:true}},
- 18:{time:'以萨迦 · 价值',tags:{name:'以萨迦'}},20:{time:'西布伦 · 同住',tags:{name:'西布伦'}},21:{time:'底拿',tags:{name:'底拿'}},
- 24:{time:'约瑟 · 增添',text:'这一回把镜头转向拉结的襁褓，原文与含义在经文下方。',tags:{name:'约瑟'}},
- 25:{time:'约瑟出生后'},32:{time:'工价的条件',text:'深色绵羊和有纹、有点、有斑的山羊在画面上区分，画中个数不是原文给定。',tags:{flock:'terms visible'}},
- 35:{time:'拉班先把有纹、有斑和黑色挑出去',text:'异色群已在图的一边，留给雅各牧的是其余的。拉班儿子未画固定形象。',tags:{flock:'separated by Laban'}},
- 36:{time:'隔三天的路程',text:'两组放在不同远近，不捏造精确里程或分开的具体地名。',tags:{separation:'three days distance'}},
- 37:{time:'同一件事的开头',text:'枝上浅条指剥开的表面；几种树的名称来自和合本，图不冒充物种鉴定。',tags:{rods:'peeled'}},
- 38:{time:'插在饮水处',tags:{rods:'shown'}},40:{time:'自己的羊和拉班的羊另放',tags:{flock:'separated'}},
- 42:{time:'未放枝条',text:'切到没有枝条的水槽，右侧保留分群。枝条不是动物毛色的科学解释。',tags:{rods:'absent'}}
+ 6:{text:'',time:'',tags:{name:''}},
+ 8:{text:'',time:'',tags:{name:''}},
+ 11:{time:'',tags:{name:''}},13:{time:'',tags:{name:''}},
+ 14:{time:'',text:'',tags:{plant:'mandrake depiction'}},
+ 16:{time:'',palette:'dusk',text:'',tags:{night:true}},
+ 18:{time:'',tags:{name:''}},20:{time:'',tags:{name:''}},21:{time:'',tags:{name:''}},
+ 24:{time:'',text:'',tags:{name:''}},
+ 25:{time:''},32:{time:'',text:'',tags:{flock:'terms visible'}},
+ 35:{time:'',text:'',tags:{flock:'separated by Laban'}},
+ 36:{time:'',text:'',tags:{separation:'three days distance'}},
+ 37:{time:'',text:'',tags:{rods:'peeled'}},
+ 38:{time:'',tags:{rods:'shown'}},40:{time:'',tags:{flock:'separated'}},
+ 42:{time:'',text:'',tags:{rods:'absent'}}
 };
 function courtyard(K,g,d,seed,dim){
  const {clothTent,crock,p,l}=K, c=dim?'#8d7865':'#9a795e';

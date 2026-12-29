@@ -5,54 +5,54 @@ const K=BS.chapterRecipe,A=BS.assets;
 const J='person/jacob',E='person/esau',L='person/leah',R='person/rachel',S='person/shepherd';
 const W=(a,b,title,text,profile,palette,ground,camera,phone=.84)=>({a,b,title,text,profile,palette,ground,camera,phone});
 const g32=[
- W(1,2,'玛哈念 · 两军之名','经文写神的使者相遇。先留山路与画面空处，不画神使形体。','road','sunrise','ridge',[[0,2.57,18],[.1,1.55,10.8],[.09,1.08,6.72]]),
- W(3,6,'遣人去见以扫','传令人向画外去，再从同一方向回来。四百人的数字来自原文，不替经文数新画小人。','messengers','field','ridge',[[.11,2.51,17.6],[.38,1.58,10.5],[.50,1.05,6.8]]),
- W(7,12,'两队留下空隙','一队在左，一队在右。沿中间的浅路走向看清分隔。雅各在队边祷告。','two-camps','yard','ridge',[[.0,2.63,18.8],[.12,1.53,10.8],[.04,1.05,7.4]]),
- W(13,21,'礼物一群群先走','沿道路留出空档：群畜没有挤成一群。送礼动机在第20节，不画结果已经发生。','gifts','dusk','ridge',[[.0,2.77,20.0],[.0,1.63,12.4],[.31,1.11,7.9]]),
- W(22,23,'雅博夜渡','帐灯与河对岸形成路径。人物和群畜都是轮廓；不靠画面编造具体渡点、人数或路线。','crossing','dusk','river',[[.12,2.75,19.9],[.31,1.62,12.5],[.36,1.12,7.35]]),
- W(24,26,'夜深，只剩雅各','深色河岸只有雅各，交错投影表现持续较力；不替经文说明对方身份，也不画关节受力动作。','night-encounter','dream','river',[[.1,2.54,18.4],[-.3,1.53,9.9],[-.62,1.0,6.9]]),
- W(27,30,'雅各 · 以色列','不另外画第二人。取一束渐亮的天空表示将破晓；改名和称地方为毗努伊勒照经文。','naming','dream','river',[[.1,2.54,18.4],[-.25,1.45,9.8],[-.58,1.09,6.87]]),
- W(31,32,'日头出来，继续走','同一岸线，改成暖光。不把第32节传统画成事实演示；步态改用不对称站姿。','limp','sunrise','river',[[.21,2.53,18.53],[.22,1.55,10.4],[.13,1.04,7.0]])
+ W(1,2,'Two camps at Mahanaim','','road','sunrise','ridge',[[0,2.57,18],[.1,1.55,10.8],[.09,1.08,6.72]]),
+ W(3,6,'Messengers to Esau','','messengers','field','ridge',[[.11,2.51,17.6],[.38,1.58,10.5],[.50,1.05,6.8]]),
+ W(7,12,'Dividing the camp','','two-camps','yard','ridge',[[.0,2.63,18.8],[.12,1.53,10.8],[.04,1.05,7.4]]),
+ W(13,21,'Gifts sent ahead','','gifts','dusk','ridge',[[.0,2.77,20.0],[.0,1.63,12.4],[.31,1.11,7.9]]),
+ W(22,23,'Across the Jabbok at night','','crossing','dusk','river',[[.12,2.75,19.9],[.31,1.62,12.5],[.36,1.12,7.35]]),
+ W(24,26,'Jacob alone','','night-encounter','dream','river',[[.1,2.54,18.4],[-.3,1.53,9.9],[-.62,1.0,6.9]]),
+ W(27,30,'A new name, Israel','','naming','dream','river',[[.1,2.54,18.4],[-.25,1.45,9.8],[-.58,1.09,6.87]]),
+ W(31,32,'Sunrise at Peniel','','limp','sunrise','river',[[.21,2.53,18.53],[.22,1.55,10.4],[.13,1.04,7.0]])
 ];
 const cap32={
- 2:{time:'玛哈念 · 二军兵',tags:{name:'玛哈念'}},
- 6:{time:'以扫带着四百人',tags:{count:'reported in dialogue'}},
- 7:{time:'分作两队',tags:{groups:2}},
- 10:{time:'提到早先只拿一根杖',tags:{object:'staff in speech'}},
- 12:{text:'海边的沙是经文中的比喻，画面仍留在岸边营地，不另画成地理场景。'},
- 14:{time:'羊群',tags:{gifts:'goats and sheep'}},
- 15:{time:'骆驼、牛、驴',tags:{gifts:'different species'}},
- 16:{time:'群群相离',tags:{spacing:true}},
- 21:{time:'礼物已先过 · 留宿'},
- 22:{time:'夜间过雅博',tags:{river:'Jabbok, schematic'}},
- 24:{time:'只剩雅各',tags:{encounter:'no second likeness'}},
- 25:{text:'原文写大腿窝扭了。此处不表现伤害动作；第31节看拄杖步态。'},
- 28:{time:'称以色列',tags:{name:'以色列'}},
- 30:{time:'毗努伊勒',tags:{name:'毗努伊勒'}},
- 31:{time:'日头刚出来',tags:{landmark:'same bank, new daylight',limp:true}}
+ 2:{time:'',tags:{name:''}},
+ 6:{time:'',tags:{count:'reported in dialogue'}},
+ 7:{time:'',tags:{groups:2}},
+ 10:{time:'',tags:{object:'staff in speech'}},
+ 12:{text:''},
+ 14:{time:'',tags:{gifts:'goats and sheep'}},
+ 15:{time:'',tags:{gifts:'different species'}},
+ 16:{time:'',tags:{spacing:true}},
+ 21:{time:''},
+ 22:{time:'',tags:{river:'Jabbok, schematic'}},
+ 24:{time:'',tags:{encounter:'no second likeness'}},
+ 25:{text:''},
+ 28:{time:'',tags:{name:''}},
+ 30:{time:'',tags:{name:''}},
+ 31:{time:'',tags:{landmark:'same bank, new daylight',limp:true}}
 };
 const g33=[
- W(1,3,'雅各走在前头','远景保留队伍顺序，前后由留白区分。七次俯伏不重复堆七个同人；只画一刻。','approach','field','ridge',[[0,2.48,19.5],[.25,1.54,11.7],[.21,1.09,7.35]]),
- W(4,7,'奔向对方，兄弟相认','两个人换到画面中心。拥抱做成同一动作，母子见面与下拜仍按本节。','meeting','sunrise','ridge',[[.25,2.48,17.9],[.25,1.52,9.8],[.31,1.02,6.4]]),
- W(8,11,'收下礼物','双方的对话与远处羊群相接。陶器只是场景演绎，不能说礼物是陶罐。','gift-accepted','noon','ridge',[[.16,2.48,18.2],[.30,1.53,10.3],[.24,1.08,6.9]]),
- W(12,14,'慢一点走','人和小羊留在原位，较远行路先后有距离。「要到西珥」不是“同去已到”。','pace','field','ridge',[[.12,2.50,19],[.31,1.51,10.9],[.23,1.09,7.2]]),
- W(15,16,'以扫向西珥','各自方向的山道从同一营地岔开。经文只在此说以扫回西珥。','part','sunrise','ridge',[[.09,2.52,18.9],[.34,1.46,10.5],[.33,1.05,7.2]]),
- W(17,17,'疏割 · 家与牲畜棚','供人住的空间和较低的牲畜棚分开。这里只看功能，不认定当时是同一种形制。','shelters','yard','ridge',[[.19,2.63,19],[.14,1.58,11.2],[.22,1.14,7.3]]),
- W(18,20,'在示剑城东支棚','地景只示意方位与地方。交易不画成后世铸币；最后才见坛，名字留在经文。','shechem','yard','shechem',[[.13,2.55,19.2],[.15,1.60,11.2],[.22,1.11,7.6]])
+ W(1,3,'Jacob goes ahead','','approach','field','ridge',[[0,2.48,19.5],[.25,1.54,11.7],[.21,1.09,7.35]]),
+ W(4,7,'The brothers embrace','','meeting','sunrise','ridge',[[.25,2.48,17.9],[.25,1.52,9.8],[.31,1.02,6.4]]),
+ W(8,11,'Esau accepts the gift','','gift-accepted','noon','ridge',[[.16,2.48,18.2],[.30,1.53,10.3],[.24,1.08,6.9]]),
+ W(12,14,'A slower pace','','pace','field','ridge',[[.12,2.50,19],[.31,1.51,10.9],[.23,1.09,7.2]]),
+ W(15,16,'Esau heads to Seir','','part','sunrise','ridge',[[.09,2.52,18.9],[.34,1.46,10.5],[.33,1.05,7.2]]),
+ W(17,17,'Shelters at Succoth','','shelters','yard','ridge',[[.19,2.63,19],[.14,1.58,11.2],[.22,1.14,7.3]]),
+ W(18,20,'A camp near Shechem','','shechem','yard','shechem',[[.13,2.55,19.2],[.15,1.60,11.2],[.22,1.11,7.6]])
 ];
 const cap33={
- 2:{time:'三组留出间隔',tags:{groups:3}},
- 3:{time:'七次俯伏',tags:{visual:'one posture, seven stated'}},
- 4:{time:'用动作读重逢',tags:{body:'embrace together'}},
- 7:{time:'拉结与约瑟最后上前',tags:{sequence:'last household group'}},
- 10:{text:'雅各把看见以扫的脸作比喻，画中只留两个兄弟。'},
- 11:{time:'以扫终于收下礼物',tags:{gift:'accepted'}},
- 14:{time:'慢慢前行 · 计划向西珥',tags:{journey:'proposal, no arrival'}},
- 16:{time:'以扫先走',tags:{journey:'Esau returns to Seir'}},
- 17:{time:'人住的房屋；羊的棚',tags:{shelters:2}},
- 18:{time:'到示剑 · 城东支棚',tags:{region:'Shechem, broad indication'}},
- 19:{time:'原文说一百块银子',tags:{payment:'not minted coins'}},
- 20:{time:'筑坛 · 伊利·伊罗伊·以色列',tags:{object:'altar'}}
+ 2:{time:'',tags:{groups:3}},
+ 3:{time:'',tags:{visual:'one posture, seven stated'}},
+ 4:{time:'',tags:{body:'embrace together'}},
+ 7:{time:'',tags:{sequence:'last household group'}},
+ 10:{text:''},
+ 11:{time:'',tags:{gift:'accepted'}},
+ 14:{time:'',tags:{journey:'proposal, no arrival'}},
+ 16:{time:'',tags:{journey:'Esau returns to Seir'}},
+ 17:{time:'',tags:{shelters:2}},
+ 18:{time:'',tags:{region:'Shechem, broad indication'}},
+ 19:{time:'',tags:{payment:'not minted coins'}},
+ 20:{time:'',tags:{object:'altar'}}
 };
 function animals(k,g,x,y,d,v){
  k.flock(g,[[x,y,4,false]],d);

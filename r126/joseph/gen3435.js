@@ -67,25 +67,25 @@ function label(k,g,x,y,s,d,c){k.wrap(g,x,y,c||'#a98f74',d);if(d===2)k.l(g,[[x-.2
 const Q={beat,asset,body,dots,stepped,oak,post,pots,label};
 globalThis.OneBibleR120=Object.freeze(Q);
 const c34=[
- beat(1,4,'从城外望示剑','底拿出去见当地女子，下一节叙述侵犯。画面留在城外，不再现侵犯，也不把它描成爱情。','visiting','field',-.25),
- beat(5,7,'田间的人回来','营地前的空处留给尚未回来的人。下一节，雅各的儿子从田间回来。','return-field','yard',-.7),
- beat(8,19,'两边的说法','席上两边相对，区分对话和事实。哈抹与示剑的请求、兄弟带欺骗的应答，分别留在原文。','negotiation','noon',.0),
- beat(20,24,'话传到城门','城门内外与原先营地不同。画人群在门前听话，不画身体细节。','gate-assembly','sunrise',.35),
- beat(25,26,'城门后的空处','用空城门与门外的路表现后果，不演示杀戮、不画武器，也不擅自给底拿添加表情或对话。','closed-city','dusk',.38),
- beat(27,29,'事后 · 牲畜与掳掠','近处只见空落的器物；远处群畜离城。人受的伤害只由经文叙述。','aftermath','ridge',.56),
- beat(30,31,'回到营地后的对话','城仍在远处。雅各与儿子的两种说法并列；画面不把任何一方的话当结论。','family-reckoning','yard',.08)
+ beat(1,4,'Outside Shechem','','visiting','field',-.25),
+ beat(5,7,'A return from the fields','','return-field','yard',-.7),
+ beat(8,19,'Two families speak','','negotiation','noon',.0),
+ beat(20,24,'At the city gate','','gate-assembly','sunrise',.35),
+ beat(25,26,'The empty gate','','closed-city','dusk',.38),
+ beat(27,29,'Plunder and livestock','','aftermath','ridge',.56),
+ beat(30,31,'An argument in the camp','','family-reckoning','yard',.08)
 ];
 const cap34={
- 1:{time:'底拿去见当地女子',tags:{action:'visit'}},
- 2:{time:'此节只读 · 不再现侵犯',tags:{depiction:'location only'}},
- 7:{time:'儿子从田间回来',tags:{scene:'from field'}},
- 13:{time:'应答带着欺骗',tags:{voices:'narrator identifies deceit'}},
- 20:{time:'城门 · 向城民说话',tags:{site:'schematic public gate'}},
- 25:{time:'第三天 · 正文叙述，图只看地点',tags:{depiction:'empty city, no violent action'}},
- 26:{time:'底拿被带出来',tags:{depiction:'no reenactment'}},
- 29:{time:'掳掠不以人为图中物件',tags:{depiction:'aftermath, no people as props'}},
- 30:{time:'雅各担心全家处境',tags:{voices:'Jacob'}},
- 31:{time:'西缅和利未的反问',tags:{voices:'two sons'}}
+ 1:{time:'',tags:{action:'visit'}},
+ 2:{time:'',tags:{depiction:'location only'}},
+ 7:{time:'',tags:{scene:'from field'}},
+ 13:{time:'',tags:{voices:'narrator identifies deceit'}},
+ 20:{time:'',tags:{site:'schematic public gate'}},
+ 25:{time:'',tags:{depiction:'empty city, no violent action'}},
+ 26:{time:'',tags:{depiction:'no reenactment'}},
+ 29:{time:'',tags:{depiction:'aftermath, no people as props'}},
+ 30:{time:'',tags:{voices:'Jacob'}},
+ 31:{time:'',tags:{voices:'two sons'}}
 };
 function city(k,g,v,d){
  const {p,l,oval}=k;
@@ -129,27 +129,27 @@ function draw34(k,g,v,d,c,b){
  }
 }
 const c35=[
- beat(1,4,'起身 · 示剑的橡树','从前一章的营地出发。橡树下画被覆盖的物件与耳环，不猜神像造型。','shechem-oak','field',-.12),
- beat(5,6,'从示剑到路斯','左边城池，右边山路，绝非可照走的地图。路斯是本节所称的伯特利。','route-bethel','ridge',.02),
- beat(7,8,'伯特利的坛与山下之树','坛在较高处，山下橡树属底波拉一节。不要与示剑橡树混同。','altar-and-oak','yard',.23),
- beat(9,13,'雅各再得名以色列','以伯特利的一片静处放祷告后的文本；不画神的形体，不给应许补地界图。','identity','dream',.30),
- beat(14,15,'石柱、酒与油','镜头从人挪到立石和器物，材料只作示意。与创28枕石段互读。','standing-stone','sunrise',.07),
- beat(16,20,'以法他路边 · 拉结与便雅悯','经过难产与去世，只用静物、新生和石碑。经文并列两个名字；地点不指认今日墓址。','road-memorial','dusk',.36),
- beat(21,26,'家中十二子','营地四组示意家系；所列母系是利亚、拉结、辟拉与悉帕。第22节前半只读。','household-register','ridge',.12),
- beat(27,29,'幔利 · 一同送别以撒','画回到幔利的路和两个儿子，不编造墓穴平面或葬礼动作。','hebron-farewell','yard',.14)
+ beat(1,4,'Under the oak at Shechem','','shechem-oak','field',-.12),
+ beat(5,6,'From Shechem to Luz','','route-bethel','ridge',.02),
+ beat(7,8,'An altar at Bethel','','altar-and-oak','yard',.23),
+ beat(9,13,'Jacob is called Israel','','identity','dream',.30),
+ beat(14,15,'A pillar, wine and oil','','standing-stone','sunrise',.07),
+ beat(16,20,'Rachel and Benjamin near Ephrath','','road-memorial','dusk',.36),
+ beat(21,26,'Twelve sons','','household-register','ridge',.12),
+ beat(27,29,'Isaac is buried at Mamre','','hebron-farewell','yard',.14)
 ];
 const cap35={
- 4:{time:'示剑橡树 · 掩藏耳环与旧物',tags:{tree:'Shechem'},x:-.25},
- 6:{time:'路斯就是伯特利',tags:{region:'Bethel'}},
- 7:{time:'先筑坛',tags:{object:'altar'}},
- 8:{time:'伯特利下边另一棵橡树',tags:{tree:'Allon-bacuth, distinct from Shechem'},x:1.20},
- 10:{time:'再一次称以色列',tags:{name:'以色列'}},
- 14:{time:'石柱上奠酒、浇油',tags:{object:'pillar and two vessels'}},
- 18:{time:'便·俄尼 / 便雅悯',tags:{names:['便·俄尼','便雅悯']}},
- 20:{time:'路旁墓碑 · 不定位今日墓址',tags:{object:'roadside memorial'}},
- 22:{time:'亲密关系只照原文，不演出',tags:{depiction:'text only for intimacy'}},
- 24:{time:'拉结所生 · 约瑟、便雅悯',tags:{family:'Rachel'}},
- 29:{time:'以扫和雅各同在',tags:{people:['Esau','Jacob']}}
+ 4:{time:'',tags:{tree:'Shechem'},x:-.25},
+ 6:{time:'',tags:{region:'Bethel'}},
+ 7:{time:'',tags:{object:'altar'}},
+ 8:{time:'',tags:{tree:'Allon-bacuth, distinct from Shechem'},x:1.20},
+ 10:{time:'',tags:{name:''}},
+ 14:{time:'',tags:{object:'pillar and two vessels'}},
+ 18:{time:'',tags:{names:['','']}},
+ 20:{time:'',tags:{object:'roadside memorial'}},
+ 22:{time:'',tags:{depiction:'text only for intimacy'}},
+ 24:{time:'',tags:{family:'Rachel'}},
+ 29:{time:'',tags:{people:['Esau','Jacob']}}
 };
 function draw35(k,g,v,d,c,b){
  const {p,l,q,oval,clothTent,flock,crock,masonry,wrap}=k;

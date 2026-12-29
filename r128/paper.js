@@ -365,8 +365,8 @@ function diagrams(p,go){
   const link=([v,t],i)=>{
    const n=node('button','r128-link');
    n.type='button';n.dataset.verse=v;n.onclick=()=>go(v);
-   n.setAttribute('aria-label',t+'，到第'+v+'节');
-   n.append(node('span','',t),node('small','','第 '+v+' 节'));return n;
+   n.setAttribute('aria-label',t+', verse '+v+'');
+   n.append(node('span','',t),node('small','','v. '+v+''));return n;
   };
   if(mode==='cross'){
    const upper=node('div','r128-pairing'),lower=node('div','r128-pairing');
@@ -380,7 +380,7 @@ function diagrams(p,go){
   }else{
    if(mode==='fifths'){
     const bars=node('div','r128-shares');
-    bars.setAttribute('role','img');bars.setAttribute('aria-label','一份归法老，四份留作种子和食物');
+    bars.setAttribute('role','img');bars.setAttribute('aria-label','One share for Pharaoh and four for seed and food');
     for(let i=0;i<5;i++)bars.append(node('i'));box.append(bars);
    }
    for(const [i,it]of items.entries()){
@@ -390,7 +390,7 @@ function diagrams(p,go){
      n.style.gridArea=left?(i+1)+' / 1':right?(10-i)+' / 3':'1 / 2';
      const number=i===10?'↶':String(i+1).padStart(2,'0');
      n.prepend(node('em','',number));
-     if(i!==10)n.setAttribute('aria-label','第'+(i+1)+'处，'+n.getAttribute('aria-label'));
+     if(i!==10)n.setAttribute('aria-label','No. '+(i+1)+', '+n.getAttribute('aria-label'));
     }
     if(mode==='meet'){
      if(i===0||i===11)n.style.gridArea=(i===0?1:7)+' / 1 / auto / -1';
@@ -398,18 +398,18 @@ function diagrams(p,go){
       const side=i<6?1:2;
       n.style.gridArea=(i<6?i+1:i-4)+' / '+side;
       n.classList.add(side===1?'r128-left-stream':'r128-right-stream');
-      n.setAttribute('aria-label','第'+side+'队，'+n.getAttribute('aria-label'));
+      n.setAttribute('aria-label','No. '+side+', '+n.getAttribute('aria-label'));
      }
     }
     if(mode==='gems'){
      const tint=['#ac3b3a','#c06968','#974735','#427659','#35639c','#dcdabb','#90698f','#c0bca7','#734c85','#549395','#984632','#446246'][i];
      const gem=node('i','r128-gem');gem.setAttribute('aria-hidden','true');gem.style.setProperty('--hue',tint);n.prepend(gem);
-     n.setAttribute('aria-label','第'+(1+Math.floor(i/3))+'行，第'+(1+i%3)+'颗，'+n.getAttribute('aria-label'));
+     n.setAttribute('aria-label','No. '+(1+Math.floor(i/3))+', stone '+(1+i%3)+', '+n.getAttribute('aria-label'));
     }
     if(mode==='week'||mode==='levels')n.prepend(node('em','',String(i+1)));
     if(mode==='levels')n.style.width=(100-42*i/(items.length-1))+'%';
-    if(mode==='around')n.prepend(node('em','',['前','左','我','右','后'][i]));
-    if(mode==='compass')n.prepend(node('em','',['北','西','中','东','南'][i]));
+    if(mode==='around')n.prepend(node('em','',['Ahead','Left','Me','Right','Behind'][i]));
+    if(mode==='compass')n.prepend(node('em','',['North','West','Center','East','South'][i]));
     if(mode==='gate')n.style.flex=String(Number(it[1].match(/[0-9.]+/)[0]))+' 1 0';
     if(mode==='ribbon'||mode==='echo'||mode==='speech'||mode==='parallel'||mode==='turn'){
      const mark=node('i','r128-thread');mark.setAttribute('aria-hidden','true');n.prepend(mark);
@@ -427,7 +427,7 @@ function diagrams(p,go){
    }
   }
   box.append(line);
-  const note={circuit:'从羊门沿左列往下，右列往上，回到羊门。依本章提及次序示意，不表示实地位置。',meet:'沿左右两列分别往下读。每格依经文合记一处或几处地点，不表示两队同时抵达。',gems:'依经文逐行排列，颜色仅作区分。',sanctuary:'上北、下南，右边向院门。图示相对位置，未按比例缩放。',room:'上北、下南，左为幔内，右为幔外。图示相对位置。'}[mode];
+  const note={circuit:'Start at the Sheep Gate. Read down the left and up the right. The diagram follows the narrative, not geographic distances.',meet:'Read each column downward. Stops may group several places. The columns do not imply simultaneous arrival.',gems:'Rows follow the text. Colors distinguish the stones.',sanctuary:'North is up. The courtyard gate is on the right. Not to scale.',room:'North is up. The inner side of the veil is on the left. Not to scale.'}[mode];
   if(note)box.append(node('small','r128-map-note',note));
   wrap.append(box);
  }

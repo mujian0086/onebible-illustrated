@@ -1,7 +1,7 @@
 // OneBible • costume/babylonian
 
 (function () {
-  var A=BS.assets,id="costume/babylonian",d={"label":"巴比伦日常与礼装之间 · 及足外衣和交叉围裹","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#ba9c86","cape":"#8c8073","accent":"#637e7e","trim":"#a17d61","belt":"#846254"},"variants":{}};
+  var A=BS.assets,id="costume/babylonian",d={"label":"","costume":{"face":"none","skin":"#b28764","shoes":"#796b57","hair":"#544637","garment":"#ba9c86","cape":"#8c8073","accent":"#637e7e","trim":"#a17d61","belt":"#846254"},"variants":{}};
   d.draw=function(g,x,y,o){o=o||{};return BS.figure(g,x,y,Object.assign({},o,{asset:o.wardrobeAssembly||id,costume:Object.assign({},A.costume(o.wardrobeAssembly||id),o.overrideCostume||{})}));};
   A.define(id,d);
 })();
