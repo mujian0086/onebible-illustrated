@@ -1,5 +1,7 @@
 # OneBible Illustrated
 
+OneBible also develops **ScrollBible**, an interactive scroll experience. Explore the [shared 3D library](https://mujian0086.github.io/onebible-scene-kit/scrollbible/), [film scenes](https://mujian0086.github.io/onebible-scene-kit/) and [Genesis 22 paper reader](https://mujian0086.github.io/bible-visual-reader-site/). This edition keeps the illustrated Bible available offline.
+
 **[Download the offline reader](https://github.com/mujian0086/onebible-illustrated/releases/download/v1.0.0/OneBible-Illustrated-v1.0.0.zip)** · [Chapter index](chapters.csv) · [Credits](RIGHTS.md)
 
 Extract the whole folder and double-click **index.html** in a current desktop browser. Keep the three artwork folders beside it. No server, account or installation is required.
